@@ -297,7 +297,7 @@ int libfvalue_table_clone(
 	internal_source_table = (libfvalue_internal_table_t *) source_table;
 
 	internal_destination_table = memory_allocate_structure(
-			              libfvalue_internal_table_t );
+	                              libfvalue_internal_table_t );
 
 	if( internal_destination_table == NULL )
 	{
@@ -989,7 +989,7 @@ int libfvalue_table_copy_from_utf8_xml_string(
 
 		return( -1 );
 	}
-#ifdef TODO
+#if defined( TODO )
 	if( libcdata_array_empty(
 	     internal_table->values,
 	     (int (*)(intptr_t **, libcerror_error_t **)) &libfvalue_value_free,
@@ -1005,7 +1005,8 @@ int libfvalue_table_copy_from_utf8_xml_string(
 		return( -1 );
 	}
 #endif
-	/* TODO check for "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"; */
+	/* TODO check for "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
+	 */
 
 	/* Note that below numeric values for the characters are used to prevent
 	 * platform specific values being assigned
@@ -1150,8 +1151,8 @@ int libfvalue_table_copy_from_utf8_xml_string(
 					libcerror_error_set(
 					 error,
 					 LIBCERROR_ERROR_DOMAIN_MEMORY,
-					 LIBCERROR_MEMORY_ERROR_SET_FAILED,
-					 "%s: unable to clear values table.",
+					 LIBCERROR_MEMORY_ERROR_COPY_FAILED,
+					 "%s: unable to copy value identifier.",
 					 function );
 
 					goto on_error;
@@ -1297,8 +1298,8 @@ int libfvalue_table_copy_from_utf8_xml_string(
 					libcerror_error_set(
 					 error,
 					 LIBCERROR_ERROR_DOMAIN_MEMORY,
-					 LIBCERROR_MEMORY_ERROR_SET_FAILED,
-					 "%s: unable to clear values table.",
+					 LIBCERROR_MEMORY_ERROR_COPY_FAILED,
+					 "%s: unable to copy value data.",
 					 function );
 
 					goto on_error;

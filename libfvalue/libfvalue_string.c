@@ -91,7 +91,12 @@ int libfvalue_string_initialize(
 		 "%s: unable to clear string.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *string );
+
+		*string = NULL;
+
+		return( -1 );
 	}
 	( *string )->codepage = LIBFVALUE_CODEPAGE_UTF8;
 

@@ -177,7 +177,7 @@ int libfvalue_value_initialize(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid type string",
+		 "%s: invalid type string.",
 		 function );
 
 		return( -1 );
@@ -232,7 +232,8 @@ int libfvalue_value_initialize(
 	}
 	if( data_handle == NULL )
 	{
-/* TODO add read function ? */
+	/* TODO add read function ?
+	 */
 		if( libfvalue_data_handle_initialize(
 		     &( internal_value->data_handle ),
 		     NULL,
@@ -1103,8 +1104,8 @@ int libfvalue_value_initialize_data(
 		return( -1 );
 	}
 	result = libfvalue_value_has_data(
-		  value,
-		  error );
+	          value,
+	          error );
 
 	if( result == -1 )
 	{
@@ -1831,8 +1832,8 @@ int libfvalue_value_get_number_of_value_entries(
 		return( -1 );
 	}
 	result = libfvalue_value_has_data(
-		  value,
-		  error );
+	          value,
+	          error );
 
 	if( result == -1 )
 	{
@@ -2811,7 +2812,7 @@ int libfvalue_value_copy_from_boolean(
 			if( internal_value->copy_from_integer(
 			     value_instance,
 			     (uint64_t) value_boolean,
-			     1,
+			     8,
 			     error ) != 1 )
 			{
 				libcerror_error_set(
@@ -4783,7 +4784,7 @@ int libfvalue_value_copy_to_utf32_string_with_index(
 /* Marshalling functions
  */
 
-#ifdef TODO
+#if defined( TODO )
 
 /* Reads the value data from a file stream
  * Returns the number of bytes read or -1 on error
@@ -4831,11 +4832,12 @@ ssize_t libfvalue_value_read_from_file_stream(
 
 		return( -1 );
 	}
-/* TODO implement function */
+	/* TODO implement function
+	 */
 	return( -1 );
 }
 
-#endif /* TODO */
+#endif /* defined( TODO ) */
 
 /* Writes the value data to a file stream
  * Returns the number of bytes written or -1 on error
@@ -4943,6 +4945,8 @@ ssize_t libfvalue_value_write_to_file_stream(
 	     value_entry_index < number_of_value_entries;
 	     value_entry_index++ )
 	{
+		value_instance = NULL;
+
 		if( libfvalue_value_get_value_instance_by_index(
 		     value,
 		     value_entry_index,
@@ -4960,10 +4964,10 @@ ssize_t libfvalue_value_write_to_file_stream(
 			goto on_error;
 		}
 		print_count = fprintf(
-			       file_stream,
-			       "<%s type=\"%s\">",
-			       (char *) internal_value->identifier,
-			       internal_value->type_string );
+		               file_stream,
+		               "<%s type=\"%s\">",
+		               (char *) internal_value->identifier,
+		               internal_value->type_string );
 
 		if( print_count < 0 )
 		{
@@ -4981,8 +4985,8 @@ ssize_t libfvalue_value_write_to_file_stream(
 		if( number_of_value_entries > 1 )
 		{
 			print_count = fprintf(
-				       file_stream,
-				       "<value_entry>" );
+			               file_stream,
+			               "<value_entry>" );
 
 			if( print_count < 0 )
 			{
@@ -5017,7 +5021,7 @@ ssize_t libfvalue_value_write_to_file_stream(
 			if( value_string_size > 0 )
 			{
 				value_string = (uint8_t *) memory_allocate(
-							    sizeof( uint8_t ) * value_string_size );
+				                            sizeof( uint8_t ) * value_string_size );
 
 				if( value_string == NULL )
 				{
@@ -5025,11 +5029,13 @@ ssize_t libfvalue_value_write_to_file_stream(
 					 error,
 					 LIBCERROR_ERROR_DOMAIN_MEMORY,
 					 LIBCERROR_MEMORY_ERROR_INSUFFICIENT,
-					 "%s: unable to value string.",
+					 "%s: unable to create value string.",
 					 function );
 
 					goto on_error;
 				}
+				value_string_index = 0;
+
 				if( internal_value->copy_to_utf8_string_with_index(
 				     value_instance,
 				     value_string,
@@ -5048,9 +5054,9 @@ ssize_t libfvalue_value_write_to_file_stream(
 					goto on_error;
 				}
 				print_count = fprintf(
-					       file_stream,
-					       "%s",
-					       value_string );
+				               file_stream,
+				               "%s",
+				               value_string );
 
 				if( print_count < 0 )
 				{
@@ -5074,8 +5080,8 @@ ssize_t libfvalue_value_write_to_file_stream(
 		if( number_of_value_entries > 1 )
 		{
 			print_count = fprintf(
-				       file_stream,
-				       "</value_entry>" );
+			               file_stream,
+			               "</value_entry>" );
 
 			if( print_count < 0 )
 			{
@@ -5091,9 +5097,9 @@ ssize_t libfvalue_value_write_to_file_stream(
 			write_count += print_count;
 		}
 		print_count = fprintf(
-			       file_stream,
-			       "</%s>",
-			       (char *) internal_value->identifier );
+		               file_stream,
+		               "</%s>",
+		               (char *) internal_value->identifier );
 
 		if( print_count < 0 )
 		{
@@ -5206,7 +5212,7 @@ int libfvalue_value_print(
 	{
 		libcnotify_printf(
 		 "%s\t: ",
-		internal_value->type_description );
+		 internal_value->type_description );
 	}
 	result = libfvalue_value_has_data(
 	          value,
@@ -5245,16 +5251,16 @@ int libfvalue_value_print(
 		{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = internal_value->get_utf16_string_size(
-				  value_instance,
-				  &value_string_size,
-				  internal_value->format_flags,
-				  error );
+			          value_instance,
+			          &value_string_size,
+			          internal_value->format_flags,
+			          error );
 #else
 			result = internal_value->get_utf8_string_size(
-				  value_instance,
-				  &value_string_size,
-				  internal_value->format_flags,
-				  error );
+			          value_instance,
+			          &value_string_size,
+			          internal_value->format_flags,
+			          error );
 #endif
 			if( result != 1 )
 			{
@@ -5278,27 +5284,27 @@ int libfvalue_value_print(
 					 error,
 					 LIBCERROR_ERROR_DOMAIN_MEMORY,
 					 LIBCERROR_MEMORY_ERROR_INSUFFICIENT,
-					 "%s: unable to value string.",
+					 "%s: unable to create value string.",
 					 function );
 
 					goto on_error;
 				}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = internal_value->copy_to_utf16_string_with_index(
-					  value_instance,
-					  (uint16_t *) value_string,
-					  value_string_size,
-					  &value_string_index,
-					  internal_value->format_flags,
-					  error );
+				          value_instance,
+				          (uint16_t *) value_string,
+				          value_string_size,
+				          &value_string_index,
+				          internal_value->format_flags,
+				          error );
 #else
 				result = internal_value->copy_to_utf8_string_with_index(
-					  value_instance,
-					  (uint8_t *) value_string,
-					  value_string_size,
-					  &value_string_index,
-					  internal_value->format_flags,
-					  error );
+				          value_instance,
+				          (uint8_t *) value_string,
+				          value_string_size,
+				          &value_string_index,
+				          internal_value->format_flags,
+				          error );
 #endif
 				if( result != 1 )
 				{

@@ -1360,7 +1360,7 @@ int libfvalue_value_copy_to_utf32_string_with_index(
      size_t *utf32_string_index,
      libfvalue_error_t **error );
 
-#ifdef TODO
+#if defined( TODO )
 /* Reads the value data from a file stream
  * Returns the number of bytes read or -1 on error
  */

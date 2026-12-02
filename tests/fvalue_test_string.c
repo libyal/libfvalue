@@ -7081,6 +7081,294 @@ on_error:
 	return( 0 );
 }
 
+/* Tests LIBFVALUE_CODEPAGE_1200_MIXED string size and conversion across UTF-8, UTF-16, and UTF-32
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_string_codepage_1200_mixed(
+     void )
+{
+	uint8_t utf8_out[ 16 ];
+	uint16_t utf16_out[ 16 ];
+	uint32_t utf32_out[ 16 ];
+	uint8_t utf16le_data[ 6 ]       = { 'a', 0, 'b', 0, 0, 0 };
+	uint8_t odd_ascii_data[ 3 ]     = { 'a', 'b', 'c' };
+	uint8_t invalid_utf16_data[ 4 ] = { 0x00, 0xd8, 'a', 0x00 };
+	libcerror_error_t *error        = NULL;
+	libfvalue_string_t *string      = NULL;
+	size_t string_index             = 0;
+	size_t string_size              = 0;
+	int result                      = 0;
+
+	/* Initialize string
+	 */
+	result = libfvalue_string_initialize(
+	          &string,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Even-length valid UTF-16LE with LIBFVALUE_CODEPAGE_1200_MIXED
+	 */
+	result = libfvalue_string_copy_from_byte_stream(
+	          string,
+	          utf16le_data,
+	          6,
+	          LIBFVALUE_CODEPAGE_1200_MIXED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_string_get_utf8_string_size(
+	          string,
+	          &string_size,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_string_copy_to_utf8_string_with_index(
+	          string,
+	          utf8_out,
+	          16,
+	          &string_index,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_string_get_utf16_string_size(
+	          string,
+	          &string_size,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_string_copy_to_utf16_string_with_index(
+	          string,
+	          utf16_out,
+	          16,
+	          &string_index,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_string_get_utf32_string_size(
+	          string,
+	          &string_size,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_string_copy_to_utf32_string_with_index(
+	          string,
+	          utf32_out,
+	          16,
+	          &string_index,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Odd-length ASCII fallback with LIBFVALUE_CODEPAGE_1200_MIXED
+	 */
+	result = libfvalue_string_copy_from_byte_stream(
+	          string,
+	          odd_ascii_data,
+	          3,
+	          LIBFVALUE_CODEPAGE_1200_MIXED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_string_get_utf8_string_size(
+	          string,
+	          &string_size,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_string_copy_to_utf8_string_with_index(
+	          string,
+	          utf8_out,
+	          16,
+	          &string_index,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_string_get_utf16_string_size(
+	          string,
+	          &string_size,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_string_copy_to_utf16_string_with_index(
+	          string,
+	          utf16_out,
+	          16,
+	          &string_index,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_string_get_utf32_string_size(
+	          string,
+	          &string_size,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_string_copy_to_utf32_string_with_index(
+	          string,
+	          utf32_out,
+	          16,
+	          &string_index,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Even-length invalid UTF-16 (unpaired surrogate) fallback to byte stream
+	 */
+	result = libfvalue_string_copy_from_byte_stream(
+	          string,
+	          invalid_utf16_data,
+	          4,
+	          LIBFVALUE_CODEPAGE_1200_MIXED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_string_get_utf8_string_size(
+	          string,
+	          &string_size,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_string_get_utf16_string_size(
+	          string,
+	          &string_size,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_string_get_utf32_string_size(
+	          string,
+	          &string_size,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Clean up
+	 */
+	result = libfvalue_string_free(
+	          &string,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( string != NULL )
+	{
+		libfvalue_string_free(
+		 &string,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT ) */
 
 /* The main program
@@ -7151,6 +7439,10 @@ int main(
 	FVALUE_TEST_RUN(
 	 "libfvalue_string_copy_to_utf32_string_with_index",
 	 fvalue_test_string_copy_to_utf32_string_with_index );
+
+	FVALUE_TEST_RUN(
+	 "libfvalue_string_codepage_1200_mixed",
+	 fvalue_test_string_codepage_1200_mixed );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT ) */
 

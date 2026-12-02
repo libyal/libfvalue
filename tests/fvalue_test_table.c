@@ -938,17 +938,20 @@ on_error:
 int fvalue_test_table_get_index_by_identifier(
      void )
 {
-	uint8_t value_identifier[ 5 ] = { 't', 'e', 's', 't', 0 };
-	libcerror_error_t *error      = NULL;
-	libfvalue_table_t *table      = NULL;
-	int result                    = 0;
-	int value_index               = 0;
+	uint8_t missing_identifier[ 8 ] = { 'm', 'i', 's', 's', 'i', 'n', 'g', 0 };
+	uint8_t partial_identifier[ 3 ] = { 't', 'e', 0 };
+	uint8_t value_identifier[ 5 ]   = { 't', 'e', 's', 't', 0 };
+	libcerror_error_t *error        = NULL;
+	libfvalue_table_t *table        = NULL;
+	libfvalue_value_t *value        = NULL;
+	int result                      = 0;
+	int value_index                 = 0;
 
 	/* Initialize test
 	 */
 	result = libfvalue_table_initialize(
 	          &table,
-	          10,
+	          0,
 	          &error );
 
 	FVALUE_TEST_ASSERT_EQUAL_INT(
@@ -964,10 +967,54 @@ int fvalue_test_table_get_index_by_identifier(
 	 "error",
 	 error );
 
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_value_set_identifier(
+	          value,
+	          value_identifier,
+	          5,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_set_value(
+	          table,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	value = NULL;
+
 	/* Test regular cases
 	 */
-#ifdef TODO
-/* TODO set table value with identifier */
 	result = libfvalue_table_get_index_by_identifier(
 	          table,
 	          value_identifier,
@@ -981,10 +1028,53 @@ int fvalue_test_table_get_index_by_identifier(
 	 result,
 	 1 );
 
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "value_index",
+	 value_index,
+	 0 );
+
 	FVALUE_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
-#endif
+
+	result = libfvalue_table_get_index_by_identifier(
+	          table,
+	          partial_identifier,
+	          2,
+	          &value_index,
+	          LIBFVALUE_TABLE_FLAG_ALLOW_PARTIAL_MATCH,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "value_index",
+	 value_index,
+	 0 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_get_index_by_identifier(
+	          table,
+	          missing_identifier,
+	          8,
+	          &value_index,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */
@@ -1152,7 +1242,8 @@ int fvalue_test_table_get_value_by_index(
 {
 	libcerror_error_t *error          = NULL;
 	libfvalue_table_t *table          = NULL;
-	libfvalue_value_t *value_by_index = 0;
+	libfvalue_value_t *value          = NULL;
+	libfvalue_value_t *value_by_index = NULL;
 	int result                        = 0;
 
 	/* Initialize test
@@ -1175,11 +1266,39 @@ int fvalue_test_table_get_value_by_index(
 	 "error",
 	 error );
 
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_set_value_by_index(
+	          table,
+	          0,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	value = NULL;
+
 	/* Test regular cases
 	 */
-#ifdef TODO
-/* TODO fix test
- */
 	result = libfvalue_table_get_value_by_index(
 	          table,
 	          0,
@@ -1199,19 +1318,7 @@ int fvalue_test_table_get_value_by_index(
 	 "value_by_index",
 	 value_by_index );
 
-	result = libfvalue_value_free(
-	          &value_by_index,
-	          &error );
-
-	FVALUE_TEST_ASSERT_EQUAL_INT(
-	 "result",
-	 result,
-	 1 );
-
-	FVALUE_TEST_ASSERT_IS_NULL(
-	 "error",
-	 error );
-#endif
+	value_by_index = NULL;
 
 	/* Test error cases
 	 */
@@ -1323,17 +1430,19 @@ on_error:
 int fvalue_test_table_get_value_by_identifier(
      void )
 {
-	uint8_t value_identifier[ 5 ] = { 't', 'e', 's', 't', 0 };
-	libcerror_error_t *error      = NULL;
-	libfvalue_table_t *table      = NULL;
-	libfvalue_value_t *value      = NULL;
-	int result                    = 0;
+	uint8_t missing_identifier[ 8 ] = { 'm', 'i', 's', 's', 'i', 'n', 'g', 0 };
+	uint8_t value_identifier[ 5 ]   = { 't', 'e', 's', 't', 0 };
+	libcerror_error_t *error        = NULL;
+	libfvalue_table_t *table        = NULL;
+	libfvalue_value_t *stored_value = NULL;
+	libfvalue_value_t *value        = NULL;
+	int result                      = 0;
 
 	/* Initialize test
 	 */
 	result = libfvalue_table_initialize(
 	          &table,
-	          10,
+	          0,
 	          &error );
 
 	FVALUE_TEST_ASSERT_EQUAL_INT(
@@ -1349,10 +1458,54 @@ int fvalue_test_table_get_value_by_identifier(
 	 "error",
 	 error );
 
+	result = libfvalue_value_type_initialize(
+	          &stored_value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_value_set_identifier(
+	          stored_value,
+	          value_identifier,
+	          5,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_set_value(
+	          table,
+	          stored_value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	stored_value = NULL;
+
 	/* Test regular cases
 	 */
-#ifdef TODO
-/* TODO set table value with identifier */
 	result = libfvalue_table_get_value_by_identifier(
 	          table,
 	          value_identifier,
@@ -1366,10 +1519,32 @@ int fvalue_test_table_get_value_by_identifier(
 	 result,
 	 1 );
 
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "value",
+	 value );
+
 	FVALUE_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
-#endif
+
+	value = NULL;
+
+	result = libfvalue_table_get_value_by_identifier(
+	          table,
+	          missing_identifier,
+	          8,
+	          &value,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */
@@ -1469,6 +1644,883 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libfvalue_table_set_value_by_index function
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_table_set_value_by_index(
+     void )
+{
+	libcerror_error_t *error = NULL;
+	libfvalue_table_t *table = NULL;
+	libfvalue_value_t *value = NULL;
+	int result               = 0;
+
+	/* Initialize test
+	 */
+	result = libfvalue_table_initialize(
+	          &table,
+	          4,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases: initial set, setting same pointer, replacing with new value
+	 */
+	result = libfvalue_table_set_value_by_index(
+	          table,
+	          0,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_set_value_by_index(
+	          table,
+	          0,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	value = NULL;
+
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_set_value_by_index(
+	          table,
+	          0,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	value = NULL;
+
+	/* Test error cases
+	 */
+	result = libfvalue_table_set_value_by_index(
+	          NULL,
+	          0,
+	          NULL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_table_set_value_by_index(
+	          table,
+	          -1,
+	          NULL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_table_set_value_by_index(
+	          table,
+	          99,
+	          NULL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfvalue_table_free(
+	          &table,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "table",
+	 table );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( value != NULL )
+	{
+		libfvalue_value_free(
+		 &value,
+		 NULL );
+	}
+	if( table != NULL )
+	{
+		libfvalue_table_free(
+		 &table,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfvalue_table_set_value function
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_table_set_value(
+     void )
+{
+	uint8_t identifier_a[ 2 ]     = { 'a', 0 };
+	uint8_t identifier_b[ 3 ]     = { 'b', 'b', 0 };
+	uint8_t identifier_c[ 2 ]     = { 'c', 0 };
+	libcerror_error_t *error      = NULL;
+	libfvalue_table_t *table      = NULL;
+	libfvalue_table_t *clone      = NULL;
+	libfvalue_value_t *value      = NULL;
+	libfvalue_value_t *same_value = NULL;
+	int number_of_values          = 0;
+	int result                    = 0;
+
+	/* Initialize test
+	 */
+	result = libfvalue_table_initialize(
+	          &table,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Insert values with identifiers 'c', 'a', 'bb' to exercise identifier comparison
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_identifier(
+	          value,
+	          identifier_c,
+	          2,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_table_set_value(
+	          table,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	value = NULL;
+
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_identifier(
+	          value,
+	          identifier_a,
+	          2,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_table_set_value(
+	          table,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	same_value = value;
+	value      = NULL;
+
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_identifier(
+	          value,
+	          identifier_b,
+	          3,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_table_set_value(
+	          table,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	value = NULL;
+
+	/* Setting the same value pointer again should be a no-op
+	 */
+	result = libfvalue_table_set_value(
+	          table,
+	          same_value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Replacing an existing value by identifier
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_identifier(
+	          value,
+	          identifier_a,
+	          2,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_table_set_value(
+	          table,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	value = NULL;
+
+	result = libfvalue_table_get_number_of_values(
+	          table,
+	          &number_of_values,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "number_of_values",
+	 number_of_values,
+	 3 );
+
+	/* Clone a populated table
+	 */
+	result = libfvalue_table_clone(
+	          &clone,
+	          table,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "clone",
+	 clone );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_free(
+	          &clone,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libfvalue_table_set_value(
+	          NULL,
+	          same_value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_table_set_value(
+	          table,
+	          NULL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Value without identifier fails inside libfvalue_table_set_value
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_table_set_value(
+	          table,
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Clean up
+	 */
+	result = libfvalue_table_free(
+	          &table,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "table",
+	 table );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( value != NULL )
+	{
+		libfvalue_value_free(
+		 &value,
+		 NULL );
+	}
+	if( clone != NULL )
+	{
+		libfvalue_table_free(
+		 &clone,
+		 NULL );
+	}
+	if( table != NULL )
+	{
+		libfvalue_table_free(
+		 &table,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfvalue_table_copy_from_utf8_xml_string function
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_table_copy_from_utf8_xml_string(
+     void )
+{
+	const uint8_t xml_valid[]     = "<?xml version=\"1.0\"?>\n<test_table><key_1>val1</key_1><KEY_2 attr=\"1\">val2</KEY_2><key_1>updated</key_1></test_table>\n";
+	const uint8_t xml_unclosed[]  = "<test_table><open_key>abc";
+	const uint8_t xml_truncated[] = "<></><abc<abc attr<";
+	const uint8_t xml_tail_slash[]= "</";
+	const uint8_t table_name[]    = "test_table";
+	const uint8_t missing_name[]  = "other_table";
+	libcerror_error_t *error      = NULL;
+	libfvalue_table_t *table      = NULL;
+	int number_of_values          = 0;
+	int result                    = 0;
+
+	/* Initialize test
+	 */
+	result = libfvalue_table_initialize(
+	          &table,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          xml_valid,
+	          sizeof( xml_valid ),
+	          table_name,
+	          10,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_get_number_of_values(
+	          table,
+	          &number_of_values,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "number_of_values",
+	 number_of_values,
+	 2 );
+
+	/* Section not found returns 0
+	 */
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          xml_valid,
+	          sizeof( xml_valid ),
+	          missing_name,
+	          11,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Unclosed and truncated XML strings return 0 without leaking
+	 */
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          xml_unclosed,
+	          sizeof( xml_unclosed ) - 1,
+	          table_name,
+	          10,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          xml_truncated,
+	          sizeof( xml_truncated ) - 1,
+	          table_name,
+	          10,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          xml_tail_slash,
+	          sizeof( xml_tail_slash ) - 1,
+	          table_name,
+	          10,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          NULL,
+	          xml_valid,
+	          sizeof( xml_valid ),
+	          table_name,
+	          10,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          NULL,
+	          sizeof( xml_valid ),
+	          table_name,
+	          10,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          xml_valid,
+	          0,
+	          table_name,
+	          10,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          xml_valid,
+	          (size_t) SSIZE_MAX + 1,
+	          table_name,
+	          10,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          xml_valid,
+	          sizeof( xml_valid ),
+	          NULL,
+	          10,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_table_copy_from_utf8_xml_string(
+	          table,
+	          xml_valid,
+	          sizeof( xml_valid ),
+	          table_name,
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfvalue_table_free(
+	          &table,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "table",
+	 table );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( table != NULL )
+	{
+		libfvalue_table_free(
+		 &table,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -1491,12 +2543,6 @@ int main(
 	FVALUE_TEST_RUN(
 	 "libfvalue_table_free",
 	 fvalue_test_table_free );
-
-#if defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT )
-
-	/* TODO: add tests for libfvalue_table_free_as_value */
-
-#endif /* defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT ) */
 
 	FVALUE_TEST_RUN(
 	 "libfvalue_table_empty",
@@ -1526,11 +2572,17 @@ int main(
 	 "libfvalue_table_get_value_by_identifier",
 	 fvalue_test_table_get_value_by_identifier );
 
-	/* TODO: add tests for libfvalue_table_set_value_by_index */
+	FVALUE_TEST_RUN(
+	 "libfvalue_table_set_value_by_index",
+	 fvalue_test_table_set_value_by_index );
 
-	/* TODO: add tests for libfvalue_table_set_value */
+	FVALUE_TEST_RUN(
+	 "libfvalue_table_set_value",
+	 fvalue_test_table_set_value );
 
-	/* TODO: add tests for libfvalue_table_copy_from_utf8_xml_string */
+	FVALUE_TEST_RUN(
+	 "libfvalue_table_copy_from_utf8_xml_string",
+	 fvalue_test_table_copy_from_utf8_xml_string );
 
 	return( EXIT_SUCCESS );
 

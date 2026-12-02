@@ -74,7 +74,7 @@ int libfvalue_floating_point_initialize(
 		return( -1 );
 	}
 	*floating_point = memory_allocate_structure(
-	            libfvalue_floating_point_t );
+	                   libfvalue_floating_point_t );
 
 	if( *floating_point == NULL )
 	{
@@ -99,7 +99,12 @@ int libfvalue_floating_point_initialize(
 		 "%s: unable to clear floating point.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *floating_point );
+
+		*floating_point = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -929,6 +934,12 @@ int libfvalue_string_size_from_floating_point(
 	}
 	else
 	{
+		if( floating_point_value_size == 32 )
+		{
+			/* Only the lower 32 bits contain the 32-bit floating-point value
+			 */
+			floating_point_value &= 0xffffffffUL;
+		}
 		bit_shift = (uint8_t) ( floating_point_value_size - 1 );
 		is_signed = (uint8_t) ( floating_point_value >> bit_shift );
 
@@ -988,22 +999,26 @@ int libfvalue_string_size_from_floating_point(
 		}
 		if( is_indeterminate != 0 )
 		{
-			/* "Ind\x00" */
+			/* "Ind\x00"
+			 */
 			safe_string_size = 4;
 		}
 		else if( is_infinite != 0 )
 		{
-			/* "Inf\x00" */
+			/* "Inf\x00"
+			 */
 			safe_string_size = 4;
 		}
 		else if( is_not_a_number != 0 )
 		{
-			/* "Nan\x00" */
+			/* "Nan\x00"
+			 */
 			safe_string_size = 4;
 		}
 		else
 		{
-			/* "[-]0.000000e[+-]000\x00" */
+			/* "[-]0.000000e[+-]000\x00"
+			 */
 			if( is_signed != 0 )
 			{
 				safe_string_size = 15;
@@ -1183,6 +1198,12 @@ int libfvalue_utf8_string_with_index_copy_from_floating_point(
 	}
 	else
 	{
+		if( floating_point_value_size == 32 )
+		{
+			/* Only the lower 32 bits contain the 32-bit floating-point value
+			 */
+			floating_point_value &= 0xffffffffUL;
+		}
 		bit_shift = (uint8_t) ( floating_point_value_size - 1 );
 		is_signed = (uint8_t) ( floating_point_value >> bit_shift );
 
@@ -1274,22 +1295,26 @@ int libfvalue_utf8_string_with_index_copy_from_floating_point(
 		}
 		if( is_indeterminate != 0 )
 		{
-			/* "Ind\x00" */
+			/* "Ind\x00"
+			 */
 			number_of_characters = 4;
 		}
 		else if( is_infinite != 0 )
 		{
-			/* "Inf\x00" */
+			/* "Inf\x00"
+			 */
 			number_of_characters = 4;
 		}
 		else if( is_not_a_number != 0 )
 		{
-			/* "Nan\x00" */
+			/* "Nan\x00"
+			 */
 			number_of_characters = 4;
 		}
 		else
 		{
-			/* "[-]0.000000e[+-]000\x00" */
+			/* "[-]0.000000e[+-]000\x00"
+			 */
 			if( is_signed != 0 )
 			{
 				number_of_characters = 15;
@@ -1339,28 +1364,32 @@ int libfvalue_utf8_string_with_index_copy_from_floating_point(
 	{
 		if( is_indeterminate != 0 )
 		{
-			/* "Ind\x00" */
+			/* "Ind\x00"
+			 */
 			utf8_string[ safe_utf8_string_index++ ] = (uint8_t) 'I';
 			utf8_string[ safe_utf8_string_index++ ] = (uint8_t) 'n';
 			utf8_string[ safe_utf8_string_index++ ] = (uint8_t) 'd';
 		}
 		else if( is_infinite != 0 )
 		{
-			/* "Inf\x00" */
+			/* "Inf\x00"
+			 */
 			utf8_string[ safe_utf8_string_index++ ] = (uint8_t) 'I';
 			utf8_string[ safe_utf8_string_index++ ] = (uint8_t) 'n';
 			utf8_string[ safe_utf8_string_index++ ] = (uint8_t) 'f';
 		}
 		else if( is_not_a_number != 0 )
 		{
-			/* "Nan\x00" */
+			/* "Nan\x00"
+			 */
 			utf8_string[ safe_utf8_string_index++ ] = (uint8_t) 'N';
 			utf8_string[ safe_utf8_string_index++ ] = (uint8_t) 'a';
 			utf8_string[ safe_utf8_string_index++ ] = (uint8_t) 'N';
 		}
 		else
 		{
-			/* "[-]0.000000e[+-]000\x00" */
+			/* "[-]0.000000e[+-]000\x00"
+			 */
 			if( is_signed != 0 )
 			{
 				utf8_string[ safe_utf8_string_index++ ] = (uint8_t) '-';
@@ -1479,9 +1508,11 @@ int libfvalue_utf8_string_with_index_copy_to_floating_point(
      uint32_t string_format_flags,
      libcerror_error_t **error )
 {
+	byte_stream_float32_t value_float32;
 	byte_stream_float64_t value_float64;
 
 	static char *function         = "libfvalue_utf8_string_with_index_copy_to_floating_point";
+	size_t fraction_end_index     = 0;
 	size_t fraction_index         = 0;
 	size_t maximum_string_index   = 0;
 	size_t safe_utf8_string_index = 0;
@@ -1632,15 +1663,26 @@ int libfvalue_utf8_string_with_index_copy_to_floating_point(
 
 	if( string_format_type == LIBFVALUE_FLOATING_POINT_FORMAT_TYPE_HEXADECIMAL )
 	{
+		if( ( utf8_string_length - safe_utf8_string_index ) < 2 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+			 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+			 "%s: UTF-8 string too small.",
+			 function );
+
+			return( -1 );
+		}
 		character_value = utf8_string[ safe_utf8_string_index++ ];
 
-		if(character_value != (uint8_t) '0' )
+		if( character_value != (uint8_t) '0' )
 		{
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported character value: 0x%02" PRIx8 " at index: %d.",
+			 "%s: unsupported character value: 0x%02" PRIx8 " at index: %" PRIzu ".",
 			 function,
 			 character_value,
 			 safe_utf8_string_index );
@@ -1655,7 +1697,7 @@ int libfvalue_utf8_string_with_index_copy_to_floating_point(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported character value: 0x%02" PRIx8 " at index: %d.",
+			 "%s: unsupported character value: 0x%02" PRIx8 " at index: %" PRIzu ".",
 			 function,
 			 character_value,
 			 safe_utf8_string_index );
@@ -1704,7 +1746,7 @@ int libfvalue_utf8_string_with_index_copy_to_floating_point(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %d.",
+				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf8_string_index );
@@ -1764,7 +1806,7 @@ int libfvalue_utf8_string_with_index_copy_to_floating_point(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %d.",
+				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf8_string_index );
@@ -1776,59 +1818,78 @@ int libfvalue_utf8_string_with_index_copy_to_floating_point(
 
 			safe_utf8_string_index++;
 		}
-		fraction_index = safe_utf8_string_index;
-
-		safe_utf8_string_index++;
-		utf8_string_length--;
-
-		if( utf8_string_length > (size_t) maximum_string_index )
+		if( ( safe_utf8_string_index < utf8_string_length )
+		 && ( utf8_string[ safe_utf8_string_index ] == (uint8_t) '.' ) )
 		{
-			libcerror_error_set(
-			 error,
-			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
-			 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_LARGE,
-			 "%s: string too large.",
-			 function );
-
-			return( -1 );
-		}
-		while( fraction_index < utf8_string_length )
-		{
-			character_value = utf8_string[ utf8_string_length ];
-
-			if( character_value == 0 )
-			{
-				break;
-			}
-			if( ( character_value < (uint8_t) '0' )
-			 || ( character_value > (uint8_t) '9' ) )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %d.",
-				 function,
-				 character_value,
-				 utf8_string_length );
-
-				return( -1 );
-			}
-			value_fraction /= 10;
-			value_fraction += character_value - (uint8_t) '0';
-
 			safe_utf8_string_index++;
-			utf8_string_length--;
-		}
-		if( value_fraction != 0.0 )
-		{
-			value_float64.floating_point += value_fraction / 10;
+
+			fraction_index = safe_utf8_string_index;
+
+			while( safe_utf8_string_index < utf8_string_length )
+			{
+				character_value = utf8_string[ safe_utf8_string_index ];
+
+				if( character_value == 0 )
+				{
+					break;
+				}
+				if( safe_utf8_string_index > (size_t) maximum_string_index )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+					 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_LARGE,
+					 "%s: string too large.",
+					 function );
+
+					return( -1 );
+				}
+				if( ( character_value < (uint8_t) '0' )
+				 || ( character_value > (uint8_t) '9' ) )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
+					 "%s: unsupported character value: 0x%02" PRIx8 " at index: %" PRIzu ".",
+					 function,
+					 character_value,
+					 safe_utf8_string_index );
+
+					return( -1 );
+				}
+				safe_utf8_string_index++;
+			}
+			/* Accumulate the fraction digits from the last to the first
+			 */
+			fraction_end_index = safe_utf8_string_index;
+
+			while( fraction_end_index > fraction_index )
+			{
+				fraction_end_index--;
+
+				value_fraction /= 10;
+				value_fraction += utf8_string[ fraction_end_index ] - (uint8_t) '0';
+			}
+			if( value_fraction != 0.0 )
+			{
+				value_float64.floating_point += value_fraction / 10;
+			}
 		}
 		if( sign == -1 )
 		{
-			value_float64.floating_point *= 1.0;
+			value_float64.floating_point *= -1.0;
 		}
-		value_64bit = value_float64.integer;
+		if( floating_point_value_size == 32 )
+		{
+			value_float32.floating_point = (float) value_float64.floating_point;
+
+			value_64bit = (uint64_t) value_float32.integer;
+		}
+		else
+		{
+			value_64bit = value_float64.integer;
+		}
 	}
 	*utf8_string_index    = safe_utf8_string_index;
 	*floating_point_value = value_64bit;
@@ -2000,6 +2061,12 @@ int libfvalue_utf16_string_with_index_copy_from_floating_point(
 	}
 	else
 	{
+		if( floating_point_value_size == 32 )
+		{
+			/* Only the lower 32 bits contain the 32-bit floating-point value
+			 */
+			floating_point_value &= 0xffffffffUL;
+		}
 		bit_shift = (int8_t) ( floating_point_value_size - 1 );
 		is_signed = (uint8_t) ( floating_point_value >> bit_shift );
 
@@ -2091,22 +2158,26 @@ int libfvalue_utf16_string_with_index_copy_from_floating_point(
 		}
 		if( is_indeterminate != 0 )
 		{
-			/* "Ind\x00" */
+			/* "Ind\x00"
+			 */
 			number_of_characters = 4;
 		}
 		else if( is_infinite != 0 )
 		{
-			/* "Inf\x00" */
+			/* "Inf\x00"
+			 */
 			number_of_characters = 4;
 		}
 		else if( is_not_a_number != 0 )
 		{
-			/* "Nan\x00" */
+			/* "Nan\x00"
+			 */
 			number_of_characters = 4;
 		}
 		else
 		{
-			/* "[-]0.000000e[+-]000\x00" */
+			/* "[-]0.000000e[+-]000\x00"
+			 */
 			if( is_signed != 0 )
 			{
 				number_of_characters = 15;
@@ -2156,28 +2227,32 @@ int libfvalue_utf16_string_with_index_copy_from_floating_point(
 	{
 		if( is_indeterminate != 0 )
 		{
-			/* "Ind\x00" */
+			/* "Ind\x00"
+			 */
 			utf16_string[ safe_utf16_string_index++ ] = (uint16_t) 'I';
 			utf16_string[ safe_utf16_string_index++ ] = (uint16_t) 'n';
 			utf16_string[ safe_utf16_string_index++ ] = (uint16_t) 'd';
 		}
 		else if( is_infinite != 0 )
 		{
-			/* "Inf\x00" */
+			/* "Inf\x00"
+			 */
 			utf16_string[ safe_utf16_string_index++ ] = (uint16_t) 'I';
 			utf16_string[ safe_utf16_string_index++ ] = (uint16_t) 'n';
 			utf16_string[ safe_utf16_string_index++ ] = (uint16_t) 'f';
 		}
 		else if( is_not_a_number != 0 )
 		{
-			/* "Nan\x00" */
+			/* "Nan\x00"
+			 */
 			utf16_string[ safe_utf16_string_index++ ] = (uint16_t) 'N';
 			utf16_string[ safe_utf16_string_index++ ] = (uint16_t) 'a';
 			utf16_string[ safe_utf16_string_index++ ] = (uint16_t) 'N';
 		}
 		else
 		{
-			/* "[-]0.000000e[+-]000\x00" */
+			/* "[-]0.000000e[+-]000\x00"
+			 */
 			if( is_signed != 0 )
 			{
 				utf16_string[ safe_utf16_string_index++ ] = (uint16_t) '-';
@@ -2296,9 +2371,11 @@ int libfvalue_utf16_string_with_index_copy_to_floating_point(
      uint32_t string_format_flags,
      libcerror_error_t **error )
 {
+	byte_stream_float32_t value_float32;
 	byte_stream_float64_t value_float64;
 
 	static char *function          = "libfvalue_utf16_string_with_index_copy_to_floating_point";
+	size_t fraction_end_index      = 0;
 	size_t fraction_index          = 0;
 	size_t maximum_string_index    = 0;
 	size_t safe_utf16_string_index = 0;
@@ -2449,6 +2526,17 @@ int libfvalue_utf16_string_with_index_copy_to_floating_point(
 
 	if( string_format_type == LIBFVALUE_FLOATING_POINT_FORMAT_TYPE_HEXADECIMAL )
 	{
+		if( ( utf16_string_length - safe_utf16_string_index ) < 2 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+			 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+			 "%s: UTF-16 string too small.",
+			 function );
+
+			return( -1 );
+		}
 		character_value = utf16_string[ safe_utf16_string_index++ ];
 
 		if( character_value != (uint16_t) '0' )
@@ -2457,7 +2545,7 @@ int libfvalue_utf16_string_with_index_copy_to_floating_point(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported character value: 0x%02" PRIx16 " at index: %d.",
+			 "%s: unsupported character value: 0x%04" PRIx16 " at index: %" PRIzu ".",
 			 function,
 			 character_value,
 			 safe_utf16_string_index );
@@ -2472,7 +2560,7 @@ int libfvalue_utf16_string_with_index_copy_to_floating_point(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported character value: 0x%02" PRIx16 " at index: %d.",
+			 "%s: unsupported character value: 0x%04" PRIx16 " at index: %" PRIzu ".",
 			 function,
 			 character_value,
 			 safe_utf16_string_index );
@@ -2521,7 +2609,7 @@ int libfvalue_utf16_string_with_index_copy_to_floating_point(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x04%" PRIx16 " at index: %d.",
+				 "%s: unsupported character value: 0x%04" PRIx16 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf16_string_index );
@@ -2581,7 +2669,7 @@ int libfvalue_utf16_string_with_index_copy_to_floating_point(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx16 " at index: %d.",
+				 "%s: unsupported character value: 0x%04" PRIx16 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf16_string_index );
@@ -2593,59 +2681,78 @@ int libfvalue_utf16_string_with_index_copy_to_floating_point(
 
 			safe_utf16_string_index++;
 		}
-		fraction_index = safe_utf16_string_index;
-
-		safe_utf16_string_index++;
-		utf16_string_length--;
-
-		if( utf16_string_length > (size_t) maximum_string_index )
+		if( ( safe_utf16_string_index < utf16_string_length )
+		 && ( utf16_string[ safe_utf16_string_index ] == (uint16_t) '.' ) )
 		{
-			libcerror_error_set(
-			 error,
-			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
-			 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_LARGE,
-			 "%s: string too large.",
-			 function );
-
-			return( -1 );
-		}
-		while( fraction_index < utf16_string_length )
-		{
-			character_value = utf16_string[ utf16_string_length ];
-
-			if( character_value == 0 )
-			{
-				break;
-			}
-			if( ( character_value < (uint16_t) '0' )
-			 || ( character_value > (uint16_t) '9' ) )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx16 " at index: %d.",
-				 function,
-				 character_value,
-				 utf16_string_length );
-
-				return( -1 );
-			}
-			value_fraction /= 10;
-			value_fraction += character_value - (uint16_t) '0';
-
 			safe_utf16_string_index++;
-			utf16_string_length--;
-		}
-		if( value_fraction != 0.0 )
-		{
-			value_float64.floating_point += value_fraction / 10;
+
+			fraction_index = safe_utf16_string_index;
+
+			while( safe_utf16_string_index < utf16_string_length )
+			{
+				character_value = utf16_string[ safe_utf16_string_index ];
+
+				if( character_value == 0 )
+				{
+					break;
+				}
+				if( safe_utf16_string_index > (size_t) maximum_string_index )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+					 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_LARGE,
+					 "%s: string too large.",
+					 function );
+
+					return( -1 );
+				}
+				if( ( character_value < (uint16_t) '0' )
+				 || ( character_value > (uint16_t) '9' ) )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
+					 "%s: unsupported character value: 0x%04" PRIx16 " at index: %" PRIzu ".",
+					 function,
+					 character_value,
+					 safe_utf16_string_index );
+
+					return( -1 );
+				}
+				safe_utf16_string_index++;
+			}
+			/* Accumulate the fraction digits from the last to the first
+			 */
+			fraction_end_index = safe_utf16_string_index;
+
+			while( fraction_end_index > fraction_index )
+			{
+				fraction_end_index--;
+
+				value_fraction /= 10;
+				value_fraction += utf16_string[ fraction_end_index ] - (uint16_t) '0';
+			}
+			if( value_fraction != 0.0 )
+			{
+				value_float64.floating_point += value_fraction / 10;
+			}
 		}
 		if( sign == -1 )
 		{
-			value_float64.floating_point *= 1.0;
+			value_float64.floating_point *= -1.0;
 		}
-		value_64bit = value_float64.integer;
+		if( floating_point_value_size == 32 )
+		{
+			value_float32.floating_point = (float) value_float64.floating_point;
+
+			value_64bit = (uint64_t) value_float32.integer;
+		}
+		else
+		{
+			value_64bit = value_float64.integer;
+		}
 	}
 	*utf16_string_index   = safe_utf16_string_index;
 	*floating_point_value = value_64bit;
@@ -2817,6 +2924,12 @@ int libfvalue_utf32_string_with_index_copy_from_floating_point(
 	}
 	else
 	{
+		if( floating_point_value_size == 32 )
+		{
+			/* Only the lower 32 bits contain the 32-bit floating-point value
+			 */
+			floating_point_value &= 0xffffffffUL;
+		}
 		bit_shift = (int8_t) ( floating_point_value_size - 1 );
 		is_signed = (uint8_t) ( floating_point_value >> bit_shift );
 
@@ -2908,22 +3021,26 @@ int libfvalue_utf32_string_with_index_copy_from_floating_point(
 		}
 		if( is_indeterminate != 0 )
 		{
-			/* "Ind\x00" */
+			/* "Ind\x00"
+			 */
 			number_of_characters = 4;
 		}
 		else if( is_infinite != 0 )
 		{
-			/* "Inf\x00" */
+			/* "Inf\x00"
+			 */
 			number_of_characters = 4;
 		}
 		else if( is_not_a_number != 0 )
 		{
-			/* "Nan\x00" */
+			/* "Nan\x00"
+			 */
 			number_of_characters = 4;
 		}
 		else
 		{
-			/* "[-]0.000000e[+-]000\x00" */
+			/* "[-]0.000000e[+-]000\x00"
+			 */
 			if( is_signed != 0 )
 			{
 				number_of_characters = 15;
@@ -2973,28 +3090,32 @@ int libfvalue_utf32_string_with_index_copy_from_floating_point(
 	{
 		if( is_indeterminate != 0 )
 		{
-			/* "Ind\x00" */
+			/* "Ind\x00"
+			 */
 			utf32_string[ safe_utf32_string_index++ ] = (uint32_t) 'I';
 			utf32_string[ safe_utf32_string_index++ ] = (uint32_t) 'n';
 			utf32_string[ safe_utf32_string_index++ ] = (uint32_t) 'd';
 		}
 		else if( is_infinite != 0 )
 		{
-			/* "Inf\x00" */
+			/* "Inf\x00"
+			 */
 			utf32_string[ safe_utf32_string_index++ ] = (uint32_t) 'I';
 			utf32_string[ safe_utf32_string_index++ ] = (uint32_t) 'n';
 			utf32_string[ safe_utf32_string_index++ ] = (uint32_t) 'f';
 		}
 		else if( is_not_a_number != 0 )
 		{
-			/* "Nan\x00" */
+			/* "Nan\x00"
+			 */
 			utf32_string[ safe_utf32_string_index++ ] = (uint32_t) 'N';
 			utf32_string[ safe_utf32_string_index++ ] = (uint32_t) 'a';
 			utf32_string[ safe_utf32_string_index++ ] = (uint32_t) 'N';
 		}
 		else
 		{
-			/* "[-]0.000000e[+-]000\x00" */
+			/* "[-]0.000000e[+-]000\x00"
+			 */
 			if( is_signed != 0 )
 			{
 				utf32_string[ safe_utf32_string_index++ ] = (uint32_t) '-';
@@ -3113,9 +3234,11 @@ int libfvalue_utf32_string_with_index_copy_to_floating_point(
      uint32_t string_format_flags,
      libcerror_error_t **error )
 {
+	byte_stream_float32_t value_float32;
 	byte_stream_float64_t value_float64;
 
 	static char *function          = "libfvalue_utf32_string_with_index_copy_to_floating_point";
+	size_t fraction_end_index      = 0;
 	size_t fraction_index          = 0;
 	size_t maximum_string_index    = 0;
 	size_t safe_utf32_string_index = 0;
@@ -3266,15 +3389,26 @@ int libfvalue_utf32_string_with_index_copy_to_floating_point(
 
 	if( string_format_type == LIBFVALUE_FLOATING_POINT_FORMAT_TYPE_HEXADECIMAL )
 	{
+		if( ( utf32_string_length - safe_utf32_string_index ) < 2 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+			 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+			 "%s: UTF-32 string too small.",
+			 function );
+
+			return( -1 );
+		}
 		character_value = utf32_string[ safe_utf32_string_index++ ];
 
-		if(character_value != (uint32_t) '0' )
+		if( character_value != (uint32_t) '0' )
 		{
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported character value: 0x%02" PRIx32 " at index: %d.",
+			 "%s: unsupported character value: 0x%08" PRIx32 " at index: %" PRIzu ".",
 			 function,
 			 character_value,
 			 safe_utf32_string_index );
@@ -3289,7 +3423,7 @@ int libfvalue_utf32_string_with_index_copy_to_floating_point(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported character value: 0x%02" PRIx32 " at index: %d.",
+			 "%s: unsupported character value: 0x%08" PRIx32 " at index: %" PRIzu ".",
 			 function,
 			 character_value,
 			 safe_utf32_string_index );
@@ -3338,7 +3472,7 @@ int libfvalue_utf32_string_with_index_copy_to_floating_point(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x08%" PRIx32 " at index: %d.",
+				 "%s: unsupported character value: 0x%08" PRIx32 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf32_string_index );
@@ -3398,7 +3532,7 @@ int libfvalue_utf32_string_with_index_copy_to_floating_point(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx32 " at index: %d.",
+				 "%s: unsupported character value: 0x%08" PRIx32 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf32_string_index );
@@ -3410,59 +3544,78 @@ int libfvalue_utf32_string_with_index_copy_to_floating_point(
 
 			safe_utf32_string_index++;
 		}
-		fraction_index = safe_utf32_string_index;
-
-		safe_utf32_string_index++;
-		utf32_string_length--;
-
-		if( utf32_string_length > (size_t) maximum_string_index )
+		if( ( safe_utf32_string_index < utf32_string_length )
+		 && ( utf32_string[ safe_utf32_string_index ] == (uint32_t) '.' ) )
 		{
-			libcerror_error_set(
-			 error,
-			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
-			 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_LARGE,
-			 "%s: string too large.",
-			 function );
-
-			return( -1 );
-		}
-		while( fraction_index < utf32_string_length )
-		{
-			character_value = utf32_string[ utf32_string_length ];
-
-			if( character_value == 0 )
-			{
-				break;
-			}
-			if( ( character_value < (uint32_t) '0' )
-			 || ( character_value > (uint32_t) '9' ) )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx32 " at index: %d.",
-				 function,
-				 character_value,
-				 utf32_string_length );
-
-				return( -1 );
-			}
-			value_fraction /= 10;
-			value_fraction += character_value - (uint32_t) '0';
-
 			safe_utf32_string_index++;
-			utf32_string_length--;
-		}
-		if( value_fraction != 0.0 )
-		{
-			value_float64.floating_point += value_fraction / 10;
+
+			fraction_index = safe_utf32_string_index;
+
+			while( safe_utf32_string_index < utf32_string_length )
+			{
+				character_value = utf32_string[ safe_utf32_string_index ];
+
+				if( character_value == 0 )
+				{
+					break;
+				}
+				if( safe_utf32_string_index > (size_t) maximum_string_index )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+					 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_LARGE,
+					 "%s: string too large.",
+					 function );
+
+					return( -1 );
+				}
+				if( ( character_value < (uint32_t) '0' )
+				 || ( character_value > (uint32_t) '9' ) )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
+					 "%s: unsupported character value: 0x%08" PRIx32 " at index: %" PRIzu ".",
+					 function,
+					 character_value,
+					 safe_utf32_string_index );
+
+					return( -1 );
+				}
+				safe_utf32_string_index++;
+			}
+			/* Accumulate the fraction digits from the last to the first
+			 */
+			fraction_end_index = safe_utf32_string_index;
+
+			while( fraction_end_index > fraction_index )
+			{
+				fraction_end_index--;
+
+				value_fraction /= 10;
+				value_fraction += utf32_string[ fraction_end_index ] - (uint32_t) '0';
+			}
+			if( value_fraction != 0.0 )
+			{
+				value_float64.floating_point += value_fraction / 10;
+			}
 		}
 		if( sign == -1 )
 		{
-			value_float64.floating_point *= 1.0;
+			value_float64.floating_point *= -1.0;
 		}
-		value_64bit = value_float64.integer;
+		if( floating_point_value_size == 32 )
+		{
+			value_float32.floating_point = (float) value_float64.floating_point;
+
+			value_64bit = (uint64_t) value_float32.integer;
+		}
+		else
+		{
+			value_64bit = value_float64.integer;
+		}
 	}
 	*utf32_string_index   = safe_utf32_string_index;
 	*floating_point_value = value_64bit;

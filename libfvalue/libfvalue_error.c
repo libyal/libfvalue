@@ -77,7 +77,7 @@ int libfvalue_error_sprint(
  */
 int libfvalue_error_backtrace_fprint(
      libfvalue_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

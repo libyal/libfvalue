@@ -47,35 +47,35 @@ enum LIBFVALUE_VALUE_FLAGS
 	 * the data handle is expected to be available
 	 * during the life-time of the value
 	 */
-        LIBFVALUE_VALUE_FLAG_DATA_HANDLE_NON_MANAGED			= 0x00,
+	LIBFVALUE_VALUE_FLAG_DATA_HANDLE_NON_MANAGED			= 0x00,
 
 	/* The data handle is managed by the value
 	 */
-        LIBFVALUE_VALUE_FLAG_DATA_HANDLE_MANAGED			= 0x01,
+	LIBFVALUE_VALUE_FLAG_DATA_HANDLE_MANAGED			= 0x01,
 
 	/* The identifier is not managed by the value
 	 * the identifier is expected to be available
 	 * during the life-time of the value
 	 */
-        LIBFVALUE_VALUE_FLAG_IDENTIFIER_NON_MANAGED			= 0x00,
+	LIBFVALUE_VALUE_FLAG_IDENTIFIER_NON_MANAGED			= 0x00,
 
 	/* The identifier is managed by the value
 	 */
-        LIBFVALUE_VALUE_FLAG_IDENTIFIER_MANAGED				= 0x02,
+	LIBFVALUE_VALUE_FLAG_IDENTIFIER_MANAGED				= 0x02,
 
 	/* The data is not managed by the value
 	 * the data is expected to be available
 	 * during the life-time of the value
 	 */
-        LIBFVALUE_VALUE_FLAG_DATA_NON_MANAGED				= 0x00,
+	LIBFVALUE_VALUE_FLAG_DATA_NON_MANAGED				= 0x00,
 
 	/* The data is managed by the value
 	 */
-        LIBFVALUE_VALUE_FLAG_DATA_MANAGED				= 0x04,
+	LIBFVALUE_VALUE_FLAG_DATA_MANAGED				= 0x04,
 
 	/* The value has a runtime instance of the value type
 	 */
-	LIBFVALUE_VALUE_FLAG_HAS_RUNTIME_INSTANCE			= 0x08,
+	LIBFVALUE_VALUE_FLAG_HAS_RUNTIME_INSTANCE			= 0x08
 };
 
 /* The value identifier flags definitions
@@ -91,16 +91,16 @@ enum LIBFVALUE_VALUE_IDENTIFIER_FLAGS
 	 * if LIBFVALUE_VALUE_FLAG_IDENTIFIER_MANAGED is set
 	 * a copy of the identifier will be managed by the value
 	 */
-        LIBFVALUE_VALUE_IDENTIFIER_FLAG_NON_MANAGED			= 0x00,
+	LIBFVALUE_VALUE_IDENTIFIER_FLAG_NON_MANAGED			= 0x00,
 
 	/* The identifier is managed by the value
 	 * This will also set LIBFVALUE_VALUE_FLAG_IDENTIFIER_MANAGED in the value
 	 */
-        LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED				= 0x01,
+	LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED				= 0x01,
 
 	/* The identifier is not cloned, but passed as a reference
 	 */
-        LIBFVALUE_VALUE_IDENTIFIER_FLAG_CLONE_BY_REFERENCE		= 0x10
+	LIBFVALUE_VALUE_IDENTIFIER_FLAG_CLONE_BY_REFERENCE		= 0x10
 };
 
 /* The value data flags definitions
@@ -116,16 +116,16 @@ enum LIBFVALUE_VALUE_DATA_FLAGS
 	 * if LIBFVALUE_VALUE_FLAG_DATA_MANAGED is set
 	 * a copy of the data will be managed by the value
 	 */
-        LIBFVALUE_VALUE_DATA_FLAG_NON_MANAGED				= 0x00,
+	LIBFVALUE_VALUE_DATA_FLAG_NON_MANAGED				= 0x00,
 
 	/* The data is managed by the value
 	 * This will also set LIBFVALUE_VALUE_FLAG_DATA_MANAGED in the value
 	 */
-        LIBFVALUE_VALUE_DATA_FLAG_MANAGED				= 0x02,
+	LIBFVALUE_VALUE_DATA_FLAG_MANAGED				= 0x02,
 
 	/* The data is not cloned, but passed as a reference
 	 */
-        LIBFVALUE_VALUE_DATA_FLAG_CLONE_BY_REFERENCE			= 0x10
+	LIBFVALUE_VALUE_DATA_FLAG_CLONE_BY_REFERENCE			= 0x10
 };
 
 /* The value class definitions
@@ -195,7 +195,7 @@ enum LIBFVALUE_BINARY_DATA_FORMAT_FLAGS
 	LIBFVALUE_BINARY_DATA_FORMAT_TYPE_BASE64			= 0x00000003UL,
 
 	LIBFVALUE_BINARY_DATA_FORMAT_FLAG_CASE_LOWER			= 0x00000100UL,
-	LIBFVALUE_BINARY_DATA_FORMAT_FLAG_CASE_UPPER			= 0x00000200UL,
+	LIBFVALUE_BINARY_DATA_FORMAT_FLAG_CASE_UPPER			= 0x00000200UL
 };
 
 /* The date time value format definition flags
@@ -236,7 +236,7 @@ enum LIBFVALUE_DATE_TIME_FORMAT_FLAGS
 
 	/* Add a timezone indicator
 	 */
-	LIBFVALUE_DATE_TIME_FORMAT_FLAG_TIMEZONE_INDICATOR		= 0x80000000UL,
+	LIBFVALUE_DATE_TIME_FORMAT_FLAG_TIMEZONE_INDICATOR		= 0x80000000UL
 };
 
 #define LIBFVALUE_DATE_TIME_FORMAT_FLAG_DATE_TIME \
@@ -287,7 +287,8 @@ enum LIBFVALUE_INTEGER_FORMAT_FLAGS
 	LIBFVALUE_INTEGER_FORMAT_FLAG_SIGNED				= 0x00000100UL,
 	LIBFVALUE_INTEGER_FORMAT_FLAG_UNSIGNED				= 0x00000200UL,
 
-	/* The integer has no base indicator e.g. 0x */
+	/* The integer has no base indicator e.g. 0x
+	 */
 	LIBFVALUE_INTEGER_FORMAT_FLAG_NO_BASE_INDICATOR			= 0x00010000UL
 };
 
@@ -323,7 +324,7 @@ enum LIBFVALUE_TABLE_FLAGS
 {
 	/* Allow a partial match of the identifier
 	 */
-        LIBFVALUE_TABLE_FLAG_ALLOW_PARTIAL_MATCH			= 0x01
+	LIBFVALUE_TABLE_FLAG_ALLOW_PARTIAL_MATCH			= 0x01
 };
 
 /* The print flags definitions
@@ -332,7 +333,7 @@ enum LIBFVALUE_PRINT_FLAGS
 {
 	/* Print the value with a type description
 	 */
-        LIBFVALUE_PRINT_FLAG_WITH_TYPE_DESCRIPTION			= 0x01
+	LIBFVALUE_PRINT_FLAG_WITH_TYPE_DESCRIPTION			= 0x01
 };
 
 #endif /* !defined( _LIBFVALUE_DEFINITIONS_H ) */

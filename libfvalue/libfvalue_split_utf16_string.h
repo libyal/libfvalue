@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBFVALUE_SPLIT_UTF16_STRING_H )
-#define _LIBFVALUE_SPLIT_UTF16_STRING_H
+#if !defined( _LIBFVALUE_INTERNAL_SPLIT_UTF16_STRING_H )
+#define _LIBFVALUE_INTERNAL_SPLIT_UTF16_STRING_H
 
 #include <common.h>
 #include <types.h>
@@ -110,5 +110,5 @@ int libfvalue_split_utf16_string_set_segment_by_index(
 }
 #endif
 
-#endif /* !defined( _LIBFVALUE_SPLIT_UTF16_STRING_H ) */
+#endif /* !defined( _LIBFVALUE_INTERNAL_SPLIT_UTF16_STRING_H ) */
 

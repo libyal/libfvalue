@@ -87,7 +87,12 @@ int libfvalue_binary_data_initialize(
 		 "%s: unable to clear binary data.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *binary_data );
+
+		*binary_data = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

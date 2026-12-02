@@ -23,9 +23,8 @@
 #define _LIBFVALUE_INTERNAL_VALUE_H
 
 #include <common.h>
+#include <file_stream.h>
 #include <types.h>
-
-#include <stdio.h>
 
 #include "libfvalue_extern.h"
 #include "libfvalue_libcdata.h"

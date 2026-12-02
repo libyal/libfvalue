@@ -23,9 +23,9 @@ DPKG_FILES = \
 	dpkg/compat \
 	dpkg/control \
 	dpkg/copyright \
-	dpkg/rules \
 	dpkg/libfvalue-dev.install \
 	dpkg/libfvalue.install \
+	dpkg/rules \
 	dpkg/source/format
 
 GETTEXT_FILES = \
@@ -51,9 +51,9 @@ DISTCLEANFILES = \
 	config.log \
 	libfvalue.pc \
 	libfvalue.spec \
+	po/Makevars \
 	Makefile \
-	Makefile.in \
-	po/Makevars
+	Makefile.in
 
 pkgconfigdir = $(libdir)/pkgconfig
 

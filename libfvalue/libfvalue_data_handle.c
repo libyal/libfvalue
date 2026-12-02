@@ -96,7 +96,10 @@ int libfvalue_data_handle_initialize(
 		 "%s: unable to clear data handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_data_handle );
+
+		return( -1 );
 	}
 	internal_data_handle->read_value_entries = read_value_entries;
 
@@ -1552,7 +1555,8 @@ int libfvalue_data_handle_set_value_entry_data(
 
 		return( -1 );
 	}
-/* TODO remove limitation */
+	/* TODO remove limitation
+	 */
 	if( value_entry_index != 0 )
 	{
 		libcerror_error_set(

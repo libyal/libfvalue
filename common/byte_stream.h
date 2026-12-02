@@ -86,7 +86,8 @@ extern "C" {
 
 #elif defined( __pdp11__ )
 #define _BYTE_STREAM_HOST_BYTE_ORDER _BYTE_STREAM_ENDIAN_MIDDLE
-#endif
+
+#endif /* defined( __BYTE_ORDER__ ) && defined( __ORDER_LITTLE_ENDIAN__ ) && defined( __ORDER_BIG_ENDIAN__ ) && defined( __ORDER_PDP_ENDIAN__ ) */
 
 #if !defined( _BYTE_STREAM_HOST_BYTE_ORDER )
 #error "Unable to determine host byte-order"

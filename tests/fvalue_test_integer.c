@@ -2523,7 +2523,7 @@ int fvalue_test_string_size_from_integer(
 	 "error",
 	 error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	string_size = 0;
 
@@ -5087,6 +5087,1263 @@ on_error:
 	return( 0 );
 }
 
+/* Tests integer string formatting and parsing edge cases and regressions
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_integer_string_regression(
+     void )
+{
+	uint8_t utf8_buffer[ 32 ];
+	uint16_t utf16_buffer[ 32 ];
+	uint32_t utf32_buffer[ 32 ];
+	uint8_t utf8_neg[ 5 ] = {
+		'-', '1', '2', '3', 0 };
+	uint16_t utf16_neg[ 5 ] = {
+		'-', '1', '2', '3', 0 };
+	uint32_t utf32_neg[ 5 ] = {
+		'-', '1', '2', '3', 0 };
+	uint8_t utf8_pos[ 5 ] = {
+		'+', '1', '2', '3', 0 };
+	uint16_t utf16_pos[ 5 ] = {
+		'+', '1', '2', '3', 0 };
+	uint32_t utf32_pos[ 5 ] = {
+		'+', '1', '2', '3', 0 };
+	uint8_t utf8_hex_no_base[ 5 ] = {
+		'1', 'a', '2', 'B', 0 };
+	uint16_t utf16_hex_no_base[ 5 ] = {
+		'1', 'a', '2', 'B', 0 };
+	uint32_t utf32_hex_no_base[ 5 ] = {
+		'1', 'a', '2', 'B', 0 };
+	uint8_t utf8_hex_bad[ 5 ] = {
+		'0', 'x', '1', 'G', 0 };
+	uint16_t utf16_hex_bad[ 5 ] = {
+		'0', 'x', '1', 'G', 0 };
+	uint32_t utf32_hex_bad[ 5 ] = {
+		'0', 'x', '1', 'G', 0 };
+	uint8_t utf8_hex_long[ 8 ] = {
+		'0', 'x', '1', '2', '3', '4', '5', '6' };
+	uint16_t utf16_hex_long[ 8 ] = {
+		'0', 'x', '1', '2', '3', '4', '5', '6' };
+	uint32_t utf32_hex_long[ 8 ] = {
+		'0', 'x', '1', '2', '3', '4', '5', '6' };
+	uint8_t utf8_dec_long[ 8 ] = {
+		'1', '2', '3', '4', '5', '6', '7', '8' };
+	uint16_t utf16_dec_long[ 8 ] = {
+		'1', '2', '3', '4', '5', '6', '7', '8' };
+	uint32_t utf32_dec_long[ 8 ] = {
+		'1', '2', '3', '4', '5', '6', '7', '8' };
+	uint8_t utf8_dec_bad[ 4 ] = {
+		'1', '2', 'a', 0 };
+	uint16_t utf16_dec_bad[ 4 ] = {
+		'1', '2', 'a', 0 };
+	uint32_t utf32_dec_bad[ 4 ] = {
+		'1', '2', 'a', 0 };
+	uint8_t utf8_hex_bad0[ 5 ] = {
+		'1', 'x', '0', '0', 0 };
+	uint16_t utf16_hex_bad0[ 5 ] = {
+		'1', 'x', '0', '0', 0 };
+	uint32_t utf32_hex_bad0[ 5 ] = {
+		'1', 'x', '0', '0', 0 };
+	uint8_t utf8_hex_badx[ 5 ] = {
+		'0', 'y', '0', '0', 0 };
+	uint16_t utf16_hex_badx[ 5 ] = {
+		'0', 'y', '0', '0', 0 };
+	uint32_t utf32_hex_badx[ 5 ] = {
+		'0', 'y', '0', '0', 0 };
+
+	libcerror_error_t *error  = NULL;
+	uint8_t *utf8_short_hex   = NULL;
+	uint16_t *utf16_short_hex = NULL;
+	uint32_t *utf32_short_hex = NULL;
+	size_t string_index       = 0;
+	size_t string_size        = 0;
+	uint64_t integer_value    = 0;
+	int result                = 0;
+
+	/* Test signed negative integers including INT8_MIN and INT64_MIN
+	 */
+	result = libfvalue_string_size_from_integer(
+	          &string_size,
+	          (uint64_t) 0x80UL,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 5 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_string_size_from_integer(
+	          &string_size,
+	          (uint64_t) 0x8000000000000000ULL,
+	          64,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 21 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_string_size_from_integer(
+	          &string_size,
+	          (uint64_t) 0xffUL,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 5 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_from_integer(
+	          utf8_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0x80UL,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "memory_compare",
+	 memory_compare(
+	  utf8_buffer,
+	  "-128",
+	  5 ),
+	 0 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_from_integer(
+	          utf16_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0x80UL,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT16(
+	 "utf16_buffer[ 0 ]",
+	 utf16_buffer[ 0 ],
+	 (uint16_t) '-' );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_from_integer(
+	          utf32_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0x80UL,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT32(
+	 "utf32_buffer[ 0 ]",
+	 utf32_buffer[ 0 ],
+	 (uint32_t) '-' );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_from_integer(
+	          utf8_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0xffUL,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "memory_compare",
+	 memory_compare(
+	  utf8_buffer,
+	  "-127",
+	  5 ),
+	 0 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_from_integer(
+	          utf16_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0xffUL,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_from_integer(
+	          utf32_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0xffUL,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test signed decimal, hex without base indicator, and boolean parsing
+	 */
+	string_index  = 0;
+	integer_value = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_neg,
+	          5,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT64(
+	 "integer_value",
+	 integer_value,
+	 (uint64_t) (int64_t) -123 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index  = 0;
+	integer_value = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_neg,
+	          5,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT64(
+	 "integer_value",
+	 integer_value,
+	 (uint64_t) (int64_t) -123 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index  = 0;
+	integer_value = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_neg,
+	          5,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT64(
+	 "integer_value",
+	 integer_value,
+	 (uint64_t) (int64_t) -123 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index  = 0;
+	integer_value = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_pos,
+	          5,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT64(
+	 "integer_value",
+	 integer_value,
+	 (uint64_t) 123 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_pos,
+	          5,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_pos,
+	          5,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index  = 0;
+	integer_value = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_hex_no_base,
+	          5,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL | LIBFVALUE_INTEGER_FORMAT_FLAG_NO_BASE_INDICATOR,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT64(
+	 "integer_value",
+	 integer_value,
+	 (uint64_t) 0x1a2bUL );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_hex_no_base,
+	          5,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL | LIBFVALUE_INTEGER_FORMAT_FLAG_NO_BASE_INDICATOR,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT64(
+	 "integer_value",
+	 integer_value,
+	 (uint64_t) 0x1a2bUL );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_hex_no_base,
+	          5,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL | LIBFVALUE_INTEGER_FORMAT_FLAG_NO_BASE_INDICATOR,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT64(
+	 "integer_value",
+	 integer_value,
+	 (uint64_t) 0x1a2bUL );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases: 1-element heap buffers for hex base indicator (OOB read regression)
+	 */
+	utf8_short_hex = (uint8_t *) memory_allocate(
+	                              sizeof( uint8_t ) );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "utf8_short_hex",
+	 utf8_short_hex );
+
+	utf8_short_hex[ 0 ] = (uint8_t) '0';
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_short_hex,
+	          1,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	memory_free(
+	 utf8_short_hex );
+
+	utf8_short_hex = NULL;
+
+	utf16_short_hex = (uint16_t *) memory_allocate(
+	                                sizeof( uint16_t ) );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "utf16_short_hex",
+	 utf16_short_hex );
+
+	utf16_short_hex[ 0 ] = (uint16_t) '0';
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_short_hex,
+	          1,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	memory_free(
+	 utf16_short_hex );
+
+	utf16_short_hex = NULL;
+
+	utf32_short_hex = (uint32_t *) memory_allocate(
+	                                sizeof( uint32_t ) );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "utf32_short_hex",
+	 utf32_short_hex );
+
+	utf32_short_hex[ 0 ] = (uint32_t) '0';
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_short_hex,
+	          1,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	memory_free(
+	 utf32_short_hex );
+
+	utf32_short_hex = NULL;
+
+	/* Invalid hex char, hex too large, decimal too large, invalid decimal char
+	 */
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_hex_bad,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_hex_bad,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_hex_bad,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_hex_long,
+	          8,
+	          &string_index,
+	          &integer_value,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_hex_long,
+	          8,
+	          &string_index,
+	          &integer_value,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_hex_long,
+	          8,
+	          &string_index,
+	          &integer_value,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_dec_long,
+	          8,
+	          &string_index,
+	          &integer_value,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_UNSIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_dec_long,
+	          8,
+	          &string_index,
+	          &integer_value,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_UNSIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_dec_long,
+	          8,
+	          &string_index,
+	          &integer_value,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_UNSIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_dec_bad,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_UNSIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_dec_bad,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_UNSIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_dec_bad,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_UNSIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Hex formatting with digits a-f, small buffer, unsupported format type, bad hex prefix, boolean
+	 */
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_from_integer(
+	          utf8_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0xabcdUL,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_from_integer(
+	          utf16_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0xabcdUL,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_from_integer(
+	          utf32_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0xabcdUL,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_from_integer(
+	          utf8_buffer,
+	          2,
+	          &string_index,
+	          (uint64_t) 0xabcdUL,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_from_integer(
+	          utf16_buffer,
+	          2,
+	          &string_index,
+	          (uint64_t) 0xabcdUL,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_from_integer(
+	          utf32_buffer,
+	          2,
+	          &string_index,
+	          (uint64_t) 0xabcdUL,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_from_integer(
+	          utf8_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 1,
+	          8,
+	          0x04,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_from_integer(
+	          utf16_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 1,
+	          8,
+	          0x04,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_from_integer(
+	          utf32_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 1,
+	          8,
+	          0x04,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_hex_bad0,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_hex_bad0,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_hex_bad0,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_hex_badx,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_hex_badx,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_hex_badx,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_pos,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          0x04,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_pos,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          0x04,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_pos,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          16,
+	          0x04,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_to_integer(
+	          utf8_pos,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_BOOLEAN,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_to_integer(
+	          utf16_pos,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_BOOLEAN,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_to_integer(
+	          utf32_pos,
+	          4,
+	          &string_index,
+	          &integer_value,
+	          8,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_BOOLEAN,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( utf32_short_hex != NULL )
+	{
+		memory_free(
+		 utf32_short_hex );
+	}
+	if( utf16_short_hex != NULL )
+	{
+		memory_free(
+		 utf16_short_hex );
+	}
+	if( utf8_short_hex != NULL )
+	{
+		memory_free(
+		 utf8_short_hex );
+	}
+	return( 0 );
+}
 
 /* The main program
  */
@@ -5210,6 +6467,10 @@ int main(
 	FVALUE_TEST_RUN(
 	 "libfvalue_utf32_string_with_index_copy_to_integer",
 	 fvalue_test_utf32_string_with_index_copy_to_integer );
+
+	FVALUE_TEST_RUN(
+	 "libfvalue_integer_string_regression",
+	 fvalue_test_integer_string_regression );
 
 	return( EXIT_SUCCESS );
 

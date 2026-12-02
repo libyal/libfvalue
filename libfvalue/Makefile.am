@@ -32,18 +32,18 @@ libfvalue_la_SOURCES = \
 	libfvalue_libfguid.h \
 	libfvalue_libfwnt.h \
 	libfvalue_libuna.h \
-	libfvalue_split_utf8_string.c libfvalue_split_utf8_string.h \
 	libfvalue_split_utf16_string.c libfvalue_split_utf16_string.h \
+	libfvalue_split_utf8_string.c libfvalue_split_utf8_string.h \
 	libfvalue_string.c libfvalue_string.h \
-	libfvalue_types.h \
+	libfvalue_support.c libfvalue_support.h \
 	libfvalue_table.c libfvalue_table.h \
+	libfvalue_types.h \
+	libfvalue_unused.h \
+	libfvalue_utf16_string.c libfvalue_utf16_string.h \
+	libfvalue_utf8_string.c libfvalue_utf8_string.h \
 	libfvalue_value.c libfvalue_value.h \
 	libfvalue_value_entry.c libfvalue_value_entry.h \
-	libfvalue_value_type.c libfvalue_value_type.h \
-	libfvalue_support.c libfvalue_support.h \
-	libfvalue_unused.h \
-	libfvalue_utf8_string.c libfvalue_utf8_string.h \
-	libfvalue_utf16_string.c libfvalue_utf16_string.h
+	libfvalue_value_type.c libfvalue_value_type.h
 
 libfvalue_la_LIBADD = \
 	@LIBCERROR_LIBADD@ \
@@ -59,9 +59,9 @@ libfvalue_la_LIBADD = \
 libfvalue_la_LDFLAGS = -no-undefined -version-info 1:0:0
 
 EXTRA_DIST = \
-	libfvalue_definitions.h.in \
 	libfvalue.rc \
-	libfvalue.rc.in
+	libfvalue.rc.in \
+	libfvalue_definitions.h.in
 
 DISTCLEANFILES = \
 	libfvalue_definitions.h \

@@ -25,8 +25,6 @@
 #include <common.h>
 #include <types.h>
 
-#include <stdio.h>
-
 #include "libfvalue_extern.h"
 #include "libfvalue_libcerror.h"
 #include "libfvalue_libfdatetime.h"

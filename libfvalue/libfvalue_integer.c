@@ -102,7 +102,12 @@ int libfvalue_integer_initialize(
 		 "%s: unable to clear integer.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *integer );
+
+		*integer = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -1413,12 +1418,24 @@ int libfvalue_utf8_string_with_index_copy_to_integer(
 
 	if( string_format_type == LIBFVALUE_INTEGER_FORMAT_TYPE_BOOLEAN )
 	{
-/* TODO */
+		/* TODO
+		 */
 	}
 	else if( string_format_type == LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL )
 	{
 		if( ( string_format_flags & LIBFVALUE_INTEGER_FORMAT_FLAG_NO_BASE_INDICATOR ) == 0 )
 		{
+			if( ( utf8_string_length - safe_utf8_string_index ) < 2 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+				 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+				 "%s: UTF-8 string too small.",
+				 function );
+
+				return( -1 );
+			}
 			character_value = utf8_string[ safe_utf8_string_index++ ];
 
 			if( character_value != (uint8_t) '0' )
@@ -1427,7 +1444,7 @@ int libfvalue_utf8_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %d.",
+				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf8_string_index );
@@ -1442,7 +1459,7 @@ int libfvalue_utf8_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %d.",
+				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf8_string_index );
@@ -1492,7 +1509,7 @@ int libfvalue_utf8_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %d.",
+				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf8_string_index );
@@ -1551,7 +1568,7 @@ int libfvalue_utf8_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %d.",
+				 "%s: unsupported character value: 0x%02" PRIx8 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf8_string_index );
@@ -2078,12 +2095,24 @@ int libfvalue_utf16_string_with_index_copy_to_integer(
 
 	if( string_format_type == LIBFVALUE_INTEGER_FORMAT_TYPE_BOOLEAN )
 	{
-/* TODO */
+		/* TODO
+		 */
 	}
 	else if( string_format_type == LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL )
 	{
 		if( ( string_format_flags & LIBFVALUE_INTEGER_FORMAT_FLAG_NO_BASE_INDICATOR ) == 0 )
 		{
+			if( ( utf16_string_length - safe_utf16_string_index ) < 2 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+				 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+				 "%s: UTF-16 string too small.",
+				 function );
+
+				return( -1 );
+			}
 			character_value = utf16_string[ safe_utf16_string_index++ ];
 
 			if( character_value != (uint16_t) '0' )
@@ -2092,7 +2121,7 @@ int libfvalue_utf16_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x04%" PRIx16 " at index: %d.",
+				 "%s: unsupported character value: 0x%04" PRIx16 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf16_string_index );
@@ -2107,7 +2136,7 @@ int libfvalue_utf16_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x04%" PRIx16 " at index: %d.",
+				 "%s: unsupported character value: 0x%04" PRIx16 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf16_string_index );
@@ -2157,7 +2186,7 @@ int libfvalue_utf16_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x04%" PRIx16 " at index: %d.",
+				 "%s: unsupported character value: 0x%04" PRIx16 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf16_string_index );
@@ -2216,7 +2245,7 @@ int libfvalue_utf16_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x04%" PRIx16 " at index: %d.",
+				 "%s: unsupported character value: 0x%04" PRIx16 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf16_string_index );
@@ -2743,12 +2772,24 @@ int libfvalue_utf32_string_with_index_copy_to_integer(
 
 	if( string_format_type == LIBFVALUE_INTEGER_FORMAT_TYPE_BOOLEAN )
 	{
-/* TODO */
+		/* TODO
+		 */
 	}
 	else if( string_format_type == LIBFVALUE_INTEGER_FORMAT_TYPE_HEXADECIMAL )
 	{
 		if( ( string_format_flags & LIBFVALUE_INTEGER_FORMAT_FLAG_NO_BASE_INDICATOR ) == 0 )
 		{
+			if( ( utf32_string_length - safe_utf32_string_index ) < 2 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+				 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+				 "%s: UTF-32 string too small.",
+				 function );
+
+				return( -1 );
+			}
 			character_value = utf32_string[ safe_utf32_string_index++ ];
 
 			if( character_value != (uint32_t) '0' )
@@ -2757,7 +2798,7 @@ int libfvalue_utf32_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x08%" PRIx32 " at index: %d.",
+				 "%s: unsupported character value: 0x%08" PRIx32 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf32_string_index );
@@ -2772,7 +2813,7 @@ int libfvalue_utf32_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x08%" PRIx32 " at index: %d.",
+				 "%s: unsupported character value: 0x%08" PRIx32 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf32_string_index );
@@ -2822,7 +2863,7 @@ int libfvalue_utf32_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x08%" PRIx32 " at index: %d.",
+				 "%s: unsupported character value: 0x%08" PRIx32 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf32_string_index );
@@ -2881,7 +2922,7 @@ int libfvalue_utf32_string_with_index_copy_to_integer(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported character value: 0x08%" PRIx32 " at index: %d.",
+				 "%s: unsupported character value: 0x%08" PRIx32 " at index: %" PRIzu ".",
 				 function,
 				 character_value,
 				 safe_utf32_string_index );

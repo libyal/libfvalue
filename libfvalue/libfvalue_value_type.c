@@ -1020,10 +1020,10 @@ ssize_t libfvalue_value_type_set_data_strings_array(
 	while( (size_t) last_data_index < data_size )
 	{
 		data_index = libfvalue_value_type_get_string_size(
-			      value,
+		              value,
 		              &( data[ last_data_index ] ),
 		              data_size - last_data_index,
-			      error );
+		              error );
 
 		if( data_index == -1 )
 		{

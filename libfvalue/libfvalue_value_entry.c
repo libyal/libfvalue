@@ -84,7 +84,12 @@ int libfvalue_value_entry_initialize(
 		 "%s: unable to clear value entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *value_entry );
+
+		*value_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

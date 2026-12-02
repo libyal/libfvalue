@@ -22,8 +22,6 @@
 #include <common.h>
 #include <types.h>
 
-#include <stdio.h>
-
 #include "libfvalue_definitions.h"
 #include "libfvalue_support.h"
 

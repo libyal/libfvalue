@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBVALUE_UTF8_STRING_H )
-#define _LIBVALUE_UTF8_STRING_H
+#if !defined( _LIBFVALUE_UTF8_STRING_H )
+#define _LIBFVALUE_UTF8_STRING_H
 
 #include <common.h>
 #include <types.h>
@@ -46,5 +46,5 @@ int libfvalue_utf8_string_split(
 }
 #endif
 
-#endif /* !defined( _LIBVALUE_UTF8_STRING_H ) */
+#endif /* !defined( _LIBFVALUE_UTF8_STRING_H ) */
 

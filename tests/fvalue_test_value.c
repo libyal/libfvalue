@@ -3056,7 +3056,7 @@ int fvalue_test_value_get_value_instance_by_index(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
+#if defined( TODO )
 /* TODO initialize test */
 	result = libfvalue_value_get_value_instance_by_index(
 	          value,
@@ -3074,7 +3074,7 @@ int fvalue_test_value_get_value_instance_by_index(
 	 error );
 
 	value_instance = NULL;
-#endif
+#endif /* defined( TODO ) */
 
 	/* Test error cases
 	 */
@@ -3409,7 +3409,7 @@ int fvalue_test_value_get_entry(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
+#if defined( TODO )
 /* TODO initialize value with data */
 	result = libfvalue_value_get_entry(
 	          value,
@@ -3449,7 +3449,7 @@ int fvalue_test_value_get_entry(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO initialize value with data */
 	result = libfvalue_value_get_entry(
 	          value,
@@ -3598,7 +3598,7 @@ int fvalue_test_value_set_entry(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
+#if defined( TODO )
 /* TODO initialize value with data */
 	result = libfvalue_value_set_entry(
 	          value,
@@ -3730,7 +3730,7 @@ int fvalue_test_value_get_entry_data(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
+#if defined( TODO )
 /* TODO initialize value with data */
 	result = libfvalue_value_get_entry_data(
 	          value,
@@ -3772,7 +3772,7 @@ int fvalue_test_value_get_entry_data(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_get_entry_data(
 	          value,
@@ -3947,7 +3947,7 @@ int fvalue_test_value_copy_entry_data(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
+#if defined( TODO )
 /* TODO initialize value with data */
 	result = libfvalue_value_copy_entry_data(
 	          value,
@@ -3989,7 +3989,7 @@ int fvalue_test_value_copy_entry_data(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_entry_data(
 	          value,
@@ -4052,7 +4052,7 @@ int fvalue_test_value_copy_entry_data(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_entry_data(
 	          value,
@@ -4201,7 +4201,7 @@ int fvalue_test_value_copy_from_boolean(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_boolean(
 	          value,
@@ -4349,7 +4349,7 @@ int fvalue_test_value_copy_to_boolean(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_boolean(
 	          value,
@@ -4514,7 +4514,7 @@ int fvalue_test_value_copy_from_8bit(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_8bit(
 	          value,
@@ -4662,7 +4662,7 @@ int fvalue_test_value_copy_to_8bit(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_8bit(
 	          value,
@@ -4827,7 +4827,7 @@ int fvalue_test_value_copy_from_16bit(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_16bit(
 	          value,
@@ -4975,7 +4975,7 @@ int fvalue_test_value_copy_to_16bit(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_16bit(
 	          value,
@@ -5140,7 +5140,7 @@ int fvalue_test_value_copy_from_32bit(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_32bit(
 	          value,
@@ -5288,7 +5288,7 @@ int fvalue_test_value_copy_to_32bit(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_32bit(
 	          value,
@@ -5453,7 +5453,7 @@ int fvalue_test_value_copy_from_64bit(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_64bit(
 	          value,
@@ -5601,7 +5601,7 @@ int fvalue_test_value_copy_to_64bit(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_64bit(
 	          value,
@@ -5766,7 +5766,7 @@ int fvalue_test_value_copy_from_float(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_float(
 	          value,
@@ -5914,7 +5914,7 @@ int fvalue_test_value_copy_to_float(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_float(
 	          value,
@@ -6079,7 +6079,7 @@ int fvalue_test_value_copy_from_double(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_double(
 	          value,
@@ -6227,7 +6227,7 @@ int fvalue_test_value_copy_to_double(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_double(
 	          value,
@@ -6356,7 +6356,7 @@ int fvalue_test_value_copy_from_utf8_string(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_utf8_string(
 	          value,
@@ -6398,7 +6398,7 @@ int fvalue_test_value_copy_from_utf8_string(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_utf8_string(
 	          value,
@@ -6585,7 +6585,7 @@ int fvalue_test_value_get_utf8_string_size(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_get_utf8_string_size(
 	          value,
@@ -6891,7 +6891,7 @@ int fvalue_test_value_copy_to_utf8_string_with_index(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_utf8_string_with_index(
 	          value,
@@ -7064,7 +7064,7 @@ int fvalue_test_value_copy_from_utf16_string(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_utf16_string(
 	          value,
@@ -7106,7 +7106,7 @@ int fvalue_test_value_copy_from_utf16_string(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_utf16_string(
 	          value,
@@ -7293,7 +7293,7 @@ int fvalue_test_value_get_utf16_string_size(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_get_utf16_string_size(
 	          value,
@@ -7599,7 +7599,7 @@ int fvalue_test_value_copy_to_utf16_string_with_index(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_utf16_string_with_index(
 	          value,
@@ -7772,7 +7772,7 @@ int fvalue_test_value_copy_from_utf32_string(
 
 	/* Test regular cases
 	 */
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_utf32_string(
 	          value,
@@ -7814,7 +7814,7 @@ int fvalue_test_value_copy_from_utf32_string(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_from_utf32_string(
 	          value,
@@ -8001,7 +8001,7 @@ int fvalue_test_value_get_utf32_string_size(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_get_utf32_string_size(
 	          value,
@@ -8307,7 +8307,7 @@ int fvalue_test_value_copy_to_utf32_string_with_index(
 	libcerror_error_free(
 	 &error );
 
-#ifdef TODO
+#if defined( TODO )
 /* TODO fix test */
 	result = libfvalue_value_copy_to_utf32_string_with_index(
 	          value,
@@ -8425,6 +8425,1771 @@ on_error:
 	}
 	return( 0 );
 }
+
+/* Tests identifier flags, cloning, and libfvalue_compare_identifier
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_value_identifier_and_clone(
+     void )
+{
+	uint8_t identifier1[ 4 ]   = { 'a', 'b', 'c', 0 };
+	uint8_t identifier2[ 5 ]   = { 'a', 'b', 'c', 'd', 0 };
+	uint8_t identifier3[ 4 ]   = { 'b', 'b', 'c', 0 };
+	libcerror_error_t *error   = NULL;
+	libfvalue_value_t *clone   = NULL;
+	libfvalue_value_t *value1  = NULL;
+	libfvalue_value_t *value2  = NULL;
+	int result                 = 0;
+
+	/* Initialize test values
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value1,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_type_initialize(
+	          &value2,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test NON_MANAGED, already-set error, MANAGED, and CLONE_BY_REFERENCE
+	 */
+	result = libfvalue_value_set_identifier(
+	          value1,
+	          identifier1,
+	          4,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_NON_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_identifier(
+	          value1,
+	          identifier2,
+	          5,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_value_clone(
+	          &clone,
+	          value1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_free(
+	          &clone,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_free(
+	          &value1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_type_initialize(
+	          &value1,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_identifier(
+	          value1,
+	          identifier1,
+	          4,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_CLONE_BY_REFERENCE,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_clone(
+	          &clone,
+	          value1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_free(
+	          &clone,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_free(
+	          &value1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_type_initialize(
+	          &value1,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#if defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT )
+
+	/* Test libfvalue_compare_identifier regular and error cases
+	 */
+	result = libfvalue_compare_identifier(
+	          NULL,
+	          (intptr_t *) value2,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_compare_identifier(
+	          (intptr_t *) value1,
+	          NULL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Missing first identifier -> error
+	 */
+	result = libfvalue_compare_identifier(
+	          (intptr_t *) value1,
+	          (intptr_t *) value2,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Missing second identifier -> error
+	 */
+	result = libfvalue_value_set_identifier(
+	          value1,
+	          identifier1,
+	          4,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_compare_identifier(
+	          (intptr_t *) value1,
+	          (intptr_t *) value2,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Same identifier -> equal
+	 */
+	result = libfvalue_value_set_identifier(
+	          value2,
+	          identifier1,
+	          4,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_compare_identifier(
+	          (intptr_t *) value1,
+	          (intptr_t *) value2,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBCDATA_COMPARE_EQUAL );
+
+	/* Different lengths with common prefix ("abc" vs "abcd")
+	 */
+	result = libfvalue_value_free(
+	          &value2,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_type_initialize(
+	          &value2,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_identifier(
+	          value2,
+	          identifier2,
+	          5,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_compare_identifier(
+	          (intptr_t *) value1,
+	          (intptr_t *) value2,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBCDATA_COMPARE_LESS );
+
+	result = libfvalue_compare_identifier(
+	          (intptr_t *) value2,
+	          (intptr_t *) value1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBCDATA_COMPARE_GREATER );
+
+	/* Different first bytes ("abc" vs "bbc")
+	 */
+	result = libfvalue_value_free(
+	          &value2,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_type_initialize(
+	          &value2,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_identifier(
+	          value2,
+	          identifier3,
+	          4,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_compare_identifier(
+	          (intptr_t *) value1,
+	          (intptr_t *) value2,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBCDATA_COMPARE_LESS );
+
+	result = libfvalue_compare_identifier(
+	          (intptr_t *) value2,
+	          (intptr_t *) value1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBCDATA_COMPARE_GREATER );
+
+	result = libfvalue_value_clone(
+	          &clone,
+	          value1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_free(
+	          &clone,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT ) */
+
+	/* Clean up
+	 */
+	result = libfvalue_value_free(
+	          &value2,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_free(
+	          &value1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( clone != NULL )
+	{
+		libfvalue_value_free(
+		 &clone,
+		 NULL );
+	}
+	if( value2 != NULL )
+	{
+		libfvalue_value_free(
+		 &value2,
+		 NULL );
+	}
+	if( value1 != NULL )
+	{
+		libfvalue_value_free(
+		 &value1,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests value data ownership, entries, and entry data functions
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_value_data_and_entries(
+     void )
+{
+	uint8_t entry_copy[ 16 ];
+	uint8_t raw_data[ 10 ]   = { 'h', 'e', 'l', 'l', 'o', 0, 'b', 'y', 'e', 0 };
+	uint8_t extra_data[ 6 ]  = { 'w', 'o', 'r', 'l', 'd', 0 };
+	uint8_t *entry_ptr       = NULL;
+	uint8_t *owned_data      = NULL;
+	libcerror_error_t *error = NULL;
+	libfvalue_value_t *value = NULL;
+	size_t entry_offset      = 0;
+	size_t entry_size        = 0;
+	int encoding             = 0;
+	int entry_index          = 0;
+	int number_of_entries    = 0;
+	int result               = 0;
+
+	/* Initialize value
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test libfvalue_value_set_data_as_owned
+	 */
+	owned_data = (uint8_t *) memory_allocate(
+	                          sizeof( uint8_t ) * 10 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "owned_data",
+	 owned_data );
+
+	if( memory_copy(
+	     owned_data,
+	     raw_data,
+	     10 ) == NULL )
+	{
+		goto on_error;
+	}
+	result = libfvalue_value_set_data_as_owned(
+	          value,
+	          &owned_data,
+	          10,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "owned_data",
+	 owned_data );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases of set_data_as_owned and set_data_as_clone
+	 */
+	result = libfvalue_value_set_data_as_owned(
+	          NULL,
+	          &owned_data,
+	          10,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_value_set_data_as_clone(
+	          NULL,
+	          raw_data,
+	          10,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_value_set_data_as_clone(
+	          value,
+	          raw_data,
+	          10,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test append_entry, set_entry, get_entry
+	 */
+	result = libfvalue_value_append_entry(
+	          value,
+	          &entry_index,
+	          0,
+	          6,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_append_entry(
+	          value,
+	          &entry_index,
+	          6,
+	          4,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_entry(
+	          value,
+	          0,
+	          0,
+	          6,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_get_entry(
+	          value,
+	          0,
+	          &entry_offset,
+	          &entry_size,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "entry_offset",
+	 entry_offset,
+	 (size_t) 0 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "entry_size",
+	 entry_size,
+	 (size_t) 6 );
+
+	result = libfvalue_value_get_number_of_value_entries(
+	          value,
+	          &number_of_entries,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "number_of_entries",
+	 number_of_entries,
+	 2 );
+
+	result = libfvalue_value_get_entry_data(
+	          value,
+	          0,
+	          &entry_ptr,
+	          &entry_size,
+	          &encoding,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "entry_size",
+	 entry_size,
+	 (size_t) 6 );
+
+	result = libfvalue_value_copy_entry_data(
+	          value,
+	          0,
+	          entry_copy,
+	          16,
+	          &encoding,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "memory_compare",
+	 memory_compare(
+	  entry_copy,
+	  "hello",
+	  6 ),
+	 0 );
+
+	/* Test set_entry_data and append_entry_data
+	 */
+	result = libfvalue_value_set_entry_data(
+	          value,
+	          0,
+	          extra_data,
+	          6,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_append_entry_data(
+	          value,
+	          &entry_index,
+	          extra_data,
+	          6,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Error cases for append_entry and set_entry_data
+	 */
+	result = libfvalue_value_append_entry(
+	          NULL,
+	          &entry_index,
+	          0,
+	          4,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_value_set_entry_data(
+	          NULL,
+	          0,
+	          extra_data,
+	          4,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_value_set_data_flags(
+	          value,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_clear(
+	          value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( owned_data != NULL )
+	{
+		memory_free(
+		 owned_data );
+	}
+	if( value != NULL )
+	{
+		libfvalue_value_free(
+		 &value,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests typed copy_from and copy_to functions across boolean, integer, float, and string types
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_value_typed_copy(
+     void )
+{
+	uint8_t utf8_out[ 32 ];
+	uint16_t utf16_out[ 32 ];
+	uint32_t utf32_out[ 32 ];
+	uint8_t zero_data[ 8 ]   = { 0, 0, 0, 0, 0, 0, 0, 0 };
+	uint8_t utf8_in[ 6 ]     = { 'h', 'e', 'l', 'l', 'o', 0 };
+	uint16_t utf16_in[ 6 ]   = { 'w', 'o', 'r', 'l', 'd', 0 };
+	uint32_t utf32_in[ 6 ]   = { 't', 'e', 's', 't', '!', 0 };
+	libcerror_error_t *error = NULL;
+	libfvalue_value_t *value = NULL;
+	intptr_t *value_instance = NULL;
+	size_t string_index      = 0;
+	size_t string_size       = 0;
+	uint64_t value_64bit     = 0;
+	uint32_t value_32bit     = 0;
+	uint16_t value_16bit     = 0;
+	uint8_t value_8bit       = 0;
+	uint8_t value_boolean    = 0;
+	double value_double      = 0.0;
+	float value_float        = 0.0f;
+	int result               = 0;
+
+	/* Boolean
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_BOOLEAN,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_data(
+	          value,
+	          zero_data,
+	          1,
+	          LIBFVALUE_ENDIAN_LITTLE,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_boolean(
+	          value,
+	          0,
+	          1,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_to_boolean(
+	          value,
+	          0,
+	          &value_boolean,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT8(
+	 "value_boolean",
+	 value_boolean,
+	 (uint8_t) 1 );
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* 8-bit integer
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_UNSIGNED_INTEGER_8BIT,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_data(
+	          value,
+	          zero_data,
+	          1,
+	          LIBFVALUE_ENDIAN_LITTLE,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_8bit(
+	          value,
+	          0,
+	          0x42,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_to_8bit(
+	          value,
+	          0,
+	          &value_8bit,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT8(
+	 "value_8bit",
+	 value_8bit,
+	 (uint8_t) 0x42 );
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* 16-bit integer
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_UNSIGNED_INTEGER_16BIT,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_data(
+	          value,
+	          zero_data,
+	          2,
+	          LIBFVALUE_ENDIAN_LITTLE,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_16bit(
+	          value,
+	          0,
+	          0x1234,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_to_16bit(
+	          value,
+	          0,
+	          &value_16bit,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT16(
+	 "value_16bit",
+	 value_16bit,
+	 (uint16_t) 0x1234 );
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* 32-bit integer
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_UNSIGNED_INTEGER_32BIT,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_data(
+	          value,
+	          zero_data,
+	          4,
+	          LIBFVALUE_ENDIAN_LITTLE,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_32bit(
+	          value,
+	          0,
+	          0x12345678UL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_to_32bit(
+	          value,
+	          0,
+	          &value_32bit,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT32(
+	 "value_32bit",
+	 value_32bit,
+	 (uint32_t) 0x12345678UL );
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* 64-bit integer
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_UNSIGNED_INTEGER_64BIT,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_data(
+	          value,
+	          zero_data,
+	          8,
+	          LIBFVALUE_ENDIAN_LITTLE,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_64bit(
+	          value,
+	          0,
+	          0x123456789abcdef0ULL,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_to_64bit(
+	          value,
+	          0,
+	          &value_64bit,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_UINT64(
+	 "value_64bit",
+	 value_64bit,
+	 (uint64_t) 0x123456789abcdef0ULL );
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* 32-bit float
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_FLOATING_POINT_32BIT,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_data(
+	          value,
+	          zero_data,
+	          4,
+	          LIBFVALUE_ENDIAN_LITTLE,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_float(
+	          value,
+	          0,
+	          2.5f,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_to_float(
+	          value,
+	          0,
+	          &value_float,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_FLOAT(
+	 "value_float",
+	 value_float,
+	 2.5f );
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* 64-bit double
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_FLOATING_POINT_64BIT,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_data(
+	          value,
+	          zero_data,
+	          8,
+	          LIBFVALUE_ENDIAN_LITTLE,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_double(
+	          value,
+	          0,
+	          12.5,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_to_double(
+	          value,
+	          0,
+	          &value_double,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_FLOAT(
+	 "value_double",
+	 value_double,
+	 12.5 );
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* UTF-8, UTF-16, UTF-32 string copy_from / get_size / copy_to / copy_to_with_index
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_data(
+	          value,
+	          utf8_in,
+	          6,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_utf8_string(
+	          value,
+	          0,
+	          utf8_in,
+	          6,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_get_utf8_string_size(
+	          value,
+	          0,
+	          &string_size,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 6 );
+
+	result = libfvalue_value_copy_to_utf8_string(
+	          value,
+	          0,
+	          utf8_out,
+	          32,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_value_copy_to_utf8_string_with_index(
+	          value,
+	          0,
+	          utf8_out,
+	          32,
+	          &string_index,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_utf16_string(
+	          value,
+	          0,
+	          utf16_in,
+	          6,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_get_utf16_string_size(
+	          value,
+	          0,
+	          &string_size,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_to_utf16_string(
+	          value,
+	          0,
+	          utf16_out,
+	          32,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_value_copy_to_utf16_string_with_index(
+	          value,
+	          0,
+	          utf16_out,
+	          32,
+	          &string_index,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_from_utf32_string(
+	          value,
+	          0,
+	          utf32_in,
+	          6,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_get_utf32_string_size(
+	          value,
+	          0,
+	          &string_size,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_copy_to_utf32_string(
+	          value,
+	          0,
+	          utf32_out,
+	          32,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfvalue_value_copy_to_utf32_string_with_index(
+	          value,
+	          0,
+	          utf32_out,
+	          32,
+	          &string_index,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#if defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT )
+
+	result = libfvalue_value_get_value_instance_by_index(
+	          value,
+	          0,
+	          &value_instance,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "value_instance",
+	 value_instance );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT ) */
+
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( value != NULL )
+	{
+		libfvalue_value_free(
+		 &value,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfvalue_value_write_to_file_stream function
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_value_write_to_file_stream(
+     void )
+{
+	uint8_t identifier[ 5 ]  = { 'n', 'a', 'm', 'e', 0 };
+	uint8_t entry1[ 6 ]      = { 'h', 'e', 'l', 'l', 'o', 0 };
+	uint8_t entry2[ 6 ]      = { 'w', 'o', 'r', 'l', 'd', 0 };
+	libcerror_error_t *error = NULL;
+	libfvalue_value_t *value = NULL;
+	FILE *file_stream        = NULL;
+	ssize_t write_count      = 0;
+	int entry_index          = 0;
+	int result               = 0;
+
+	file_stream = tmpfile();
+
+	FVALUE_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	/* Initialize value with identifier and single entry
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Missing identifier error case
+	 */
+	write_count = libfvalue_value_write_to_file_stream(
+	               value,
+	               file_stream,
+	               &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_value_set_identifier(
+	          value,
+	          identifier,
+	          5,
+	          LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_set_data(
+	          value,
+	          entry1,
+	          6,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Single entry write
+	 */
+	write_count = libfvalue_value_write_to_file_stream(
+	               value,
+	               file_stream,
+	               &error );
+
+	FVALUE_TEST_ASSERT_NOT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Multi-entry write
+	 */
+	result = libfvalue_value_append_entry_data(
+	          value,
+	          &entry_index,
+	          entry2,
+	          6,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	write_count = libfvalue_value_write_to_file_stream(
+	               value,
+	               file_stream,
+	               &error );
+
+	FVALUE_TEST_ASSERT_NOT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	write_count = libfvalue_value_write_to_file_stream(
+	               NULL,
+	               file_stream,
+	               &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	write_count = libfvalue_value_write_to_file_stream(
+	               value,
+	               NULL,
+	               &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	fclose(
+	 file_stream );
+
+	file_stream = NULL;
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( value != NULL )
+	{
+		libfvalue_value_free(
+		 &value,
+		 NULL );
+	}
+	if( file_stream != NULL )
+	{
+		fclose(
+		 file_stream );
+	}
+	return( 0 );
+}
+
+#if defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT )
+
+/* Tests the libfvalue_value_print function
+ * Returns 1 if successful or 0 if not
+ */
+int fvalue_test_value_print(
+     void )
+{
+	uint8_t entry_data[ 6 ]  = { 'h', 'e', 'l', 'l', 'o', 0 };
+	libcerror_error_t *error = NULL;
+	libfvalue_value_t *value = NULL;
+	int result               = 0;
+
+	/* Initialize value without data
+	 */
+	result = libfvalue_value_type_initialize(
+	          &value,
+	          LIBFVALUE_VALUE_TYPE_STRING_UTF8,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_print(
+	          value,
+	          0,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Set data and print with type description flag
+	 */
+	result = libfvalue_value_set_data(
+	          value,
+	          entry_data,
+	          6,
+	          LIBFVALUE_CODEPAGE_UTF8,
+	          LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfvalue_value_print(
+	          value,
+	          0,
+	          LIBFVALUE_PRINT_FLAG_WITH_TYPE_DESCRIPTION,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libfvalue_value_print(
+	          NULL,
+	          0,
+	          0,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfvalue_value_print(
+	          value,
+	          0,
+	          0xff,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfvalue_value_free(
+	          &value,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( value != NULL )
+	{
+		libfvalue_value_free(
+		 &value,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT ) */
 
 /* The main program
  */
@@ -8647,15 +10412,29 @@ int main(
 	 "libfvalue_value_copy_to_utf32_string_with_index",
 	 fvalue_test_value_copy_to_utf32_string_with_index );
 
-	/* TODO: add tests for libfvalue_value_read_from_file_stream */
+	FVALUE_TEST_RUN(
+	 "libfvalue_value_identifier_and_clone",
+	 fvalue_test_value_identifier_and_clone );
 
-	/* TODO: add tests for libfvalue_value_write_to_file_stream */
+	FVALUE_TEST_RUN(
+	 "libfvalue_value_data_and_entries",
+	 fvalue_test_value_data_and_entries );
+
+	FVALUE_TEST_RUN(
+	 "libfvalue_value_typed_copy",
+	 fvalue_test_value_typed_copy );
+
+	FVALUE_TEST_RUN(
+	 "libfvalue_value_write_to_file_stream",
+	 fvalue_test_value_write_to_file_stream );
 
 #if defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT )
 
-	/* TODO: add tests for libfvalue_value_print */
+	FVALUE_TEST_RUN(
+	 "libfvalue_value_print",
+	 fvalue_test_value_print );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT ) */
+#endif
 
 	return( EXIT_SUCCESS );
 

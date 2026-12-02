@@ -51,14 +51,14 @@
 
 #if defined( __clang__ ) && defined( __has_attribute )
 #if __has_attribute( ownership_holds )
-#define LIBFVALUE_HOLDS_OWNERSHIP(index) __attribute__((ownership_holds(malloc, index)))
+#define LIBFVALUE_HOLDS_OWNERSHIP( index )	__attribute__((ownership_holds(malloc, index)))
 
 #else
-#define LIBFVALUE_HOLDS_OWNERSHIP(index)
+#define LIBFVALUE_HOLDS_OWNERSHIP( index )
 
 #endif /* __has_attribute( ownership_holds ) */
 #else
-#define LIBFVALUE_HOLDS_OWNERSHIP(index)
+#define LIBFVALUE_HOLDS_OWNERSHIP( index )
 
 #endif /* defined( __clang__ ) && defined( __has_attribute ) */
 
