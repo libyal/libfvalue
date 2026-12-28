@@ -738,7 +738,7 @@ int libfvalue_value_copy_to_utf32_string_with_index(
      size_t *utf32_string_index,
      libcerror_error_t **error );
 
-/* Marshalling functions
+/* Marshaling functions
  */
 LIBFVALUE_EXTERN \
 ssize_t libfvalue_value_read_from_file_stream(

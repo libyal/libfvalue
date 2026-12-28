@@ -4781,7 +4781,7 @@ int libfvalue_value_copy_to_utf32_string_with_index(
 	return( result );
 }
 
-/* Marshalling functions
+/* Marshaling functions
  */
 
 #if defined( TODO )

@@ -21,10 +21,10 @@ MSVSCPP_FILES = \
 	libcthreads/libcthreads.vcproj \
 	libfdatetime/libfdatetime.vcproj \
 	libfguid/libfguid.vcproj \
-	libfvalue.sln \
 	libfvalue/libfvalue.vcproj \
 	libfwnt/libfwnt.vcproj \
-	libuna/libuna.vcproj
+	libuna/libuna.vcproj \
+	libfvalue.sln
 
 EXTRA_DIST = \
 	$(MSVSCPP_FILES)
