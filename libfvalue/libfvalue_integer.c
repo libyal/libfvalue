@@ -797,6 +797,7 @@ int libfvalue_string_size_from_integer(
      libcerror_error_t **error )
 {
 	static char *function       = "libfvalue_string_size_from_integer";
+	uint64_t bitmask            = 0;
 	uint64_t divider            = 0;
 	uint32_t string_format_type = 0;
 	uint32_t supported_flags    = 0;
@@ -890,18 +891,14 @@ int libfvalue_string_size_from_integer(
 
 		if( ( string_format_flags & LIBFVALUE_INTEGER_FORMAT_FLAG_SIGNED ) != 0 )
 		{
-			is_signed = (uint8_t) ( integer_value >> bit_shift );
+			is_signed = (uint8_t) ( ( integer_value >> bit_shift ) & 1 );
 
 			if( is_signed != 0 )
 			{
 				*string_size += 1;
 
-				integer_value &= ~( (uint64_t) 1 << bit_shift );
-
-				if( integer_value == 0 )
-				{
-					integer_value |= (uint64_t) 1 << bit_shift;
-				}
+				bitmask       = ~( (uint64_t) 0 ) >> ( 64 - integer_value_size );
+				integer_value = ( ~integer_value + 1 ) & bitmask;
 			}
 		}
 		divider = 1;
@@ -967,6 +964,7 @@ int libfvalue_utf8_string_with_index_copy_from_integer(
 {
 	static char *function         = "libfvalue_utf8_string_with_index_copy_from_integer";
 	size_t safe_utf8_string_index = 0;
+	uint64_t bitmask              = 0;
 	uint64_t divider              = 0;
 	uint32_t string_format_type   = 0;
 	uint32_t supported_flags      = 0;
@@ -1097,18 +1095,14 @@ int libfvalue_utf8_string_with_index_copy_from_integer(
 
 		if( ( string_format_flags & LIBFVALUE_INTEGER_FORMAT_FLAG_SIGNED ) != 0 )
 		{
-			is_signed = (uint8_t) ( integer_value >> bit_shift );
+			is_signed = (uint8_t) ( ( integer_value >> bit_shift ) & 1 );
 
 			if( is_signed != 0 )
 			{
 				number_of_characters += 1;
 
-				integer_value &= ~( (uint64_t) 1 << bit_shift );
-
-				if( integer_value == 0 )
-				{
-					integer_value |= (uint64_t) 1 << bit_shift;
-				}
+				bitmask       = ~( (uint64_t) 0 ) >> ( 64 - integer_value_size );
+				integer_value = ( ~integer_value + 1 ) & bitmask;
 			}
 		}
 		divider = 1;
@@ -1644,6 +1638,7 @@ int libfvalue_utf16_string_with_index_copy_from_integer(
 {
 	static char *function          = "libfvalue_utf16_string_with_index_copy_from_integer";
 	size_t safe_utf16_string_index = 0;
+	uint64_t bitmask               = 0;
 	uint64_t divider               = 0;
 	uint32_t string_format_type    = 0;
 	uint32_t supported_flags       = 0;
@@ -1774,18 +1769,14 @@ int libfvalue_utf16_string_with_index_copy_from_integer(
 
 		if( ( string_format_flags & LIBFVALUE_INTEGER_FORMAT_FLAG_SIGNED ) != 0 )
 		{
-			is_signed = (uint8_t) ( integer_value >> bit_shift );
+			is_signed = (uint8_t) ( ( integer_value >> bit_shift ) & 1 );
 
 			if( is_signed != 0 )
 			{
 				number_of_characters += 1;
 
-				integer_value &= ~( (uint64_t) 1 << bit_shift );
-
-				if( integer_value == 0 )
-				{
-					integer_value |= (uint64_t) 1 << bit_shift;
-				}
+				bitmask       = ~( (uint64_t) 0 ) >> ( 64 - integer_value_size );
+				integer_value = ( ~integer_value + 1 ) & bitmask;
 			}
 		}
 		divider = 1;
@@ -2321,6 +2312,7 @@ int libfvalue_utf32_string_with_index_copy_from_integer(
 {
 	static char *function          = "libfvalue_utf32_string_with_index_copy_from_integer";
 	size_t safe_utf32_string_index = 0;
+	uint64_t bitmask               = 0;
 	uint64_t divider               = 0;
 	uint32_t string_format_type    = 0;
 	uint32_t supported_flags       = 0;
@@ -2451,18 +2443,14 @@ int libfvalue_utf32_string_with_index_copy_from_integer(
 
 		if( ( string_format_flags & LIBFVALUE_INTEGER_FORMAT_FLAG_SIGNED ) != 0 )
 		{
-			is_signed = (uint8_t) ( integer_value >> bit_shift );
+			is_signed = (uint8_t) ( ( integer_value >> bit_shift ) & 1 );
 
 			if( is_signed != 0 )
 			{
 				number_of_characters += 1;
 
-				integer_value &= ~( (uint64_t) 1 << bit_shift );
-
-				if( integer_value == 0 )
-				{
-					integer_value |= (uint64_t) 1 << bit_shift;
-				}
+				bitmask       = ~( (uint64_t) 0 ) >> ( 64 - integer_value_size );
+				integer_value = ( ~integer_value + 1 ) & bitmask;
 			}
 		}
 		divider = 1;

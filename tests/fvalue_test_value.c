@@ -8432,14 +8432,18 @@ on_error:
 int fvalue_test_value_identifier_and_clone(
      void )
 {
-	uint8_t identifier1[ 4 ]   = { 'a', 'b', 'c', 0 };
-	uint8_t identifier2[ 5 ]   = { 'a', 'b', 'c', 'd', 0 };
-	uint8_t identifier3[ 4 ]   = { 'b', 'b', 'c', 0 };
-	libcerror_error_t *error   = NULL;
-	libfvalue_value_t *clone   = NULL;
-	libfvalue_value_t *value1  = NULL;
-	libfvalue_value_t *value2  = NULL;
-	int result                 = 0;
+	uint8_t identifier1[ 4 ]  = { 'a', 'b', 'c', 0 };
+	uint8_t identifier2[ 5 ]  = { 'a', 'b', 'c', 'd', 0 };
+
+#if defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT )
+	uint8_t identifier3[ 4 ]  = { 'b', 'b', 'c', 0 };
+#endif
+
+	libcerror_error_t *error  = NULL;
+	libfvalue_value_t *clone  = NULL;
+	libfvalue_value_t *value1 = NULL;
+	libfvalue_value_t *value2 = NULL;
+	int result                = 0;
 
 	/* Initialize test values
 	 */
@@ -9202,13 +9206,14 @@ int fvalue_test_value_typed_copy(
 	uint8_t utf8_out[ 32 ];
 	uint16_t utf16_out[ 32 ];
 	uint32_t utf32_out[ 32 ];
+
 	uint8_t zero_data[ 8 ]   = { 0, 0, 0, 0, 0, 0, 0, 0 };
 	uint8_t utf8_in[ 6 ]     = { 'h', 'e', 'l', 'l', 'o', 0 };
 	uint16_t utf16_in[ 6 ]   = { 'w', 'o', 'r', 'l', 'd', 0 };
 	uint32_t utf32_in[ 6 ]   = { 't', 'e', 's', 't', '!', 0 };
+
 	libcerror_error_t *error = NULL;
 	libfvalue_value_t *value = NULL;
-	intptr_t *value_instance = NULL;
 	size_t string_index      = 0;
 	size_t string_size       = 0;
 	uint64_t value_64bit     = 0;
@@ -9219,6 +9224,10 @@ int fvalue_test_value_typed_copy(
 	double value_double      = 0.0;
 	float value_float        = 0.0f;
 	int result               = 0;
+
+#if defined( __GNUC__ ) && !defined( LIBFVALUE_DLL_IMPORT )
+	intptr_t *value_instance = NULL;
+#endif
 
 	/* Boolean
 	 */

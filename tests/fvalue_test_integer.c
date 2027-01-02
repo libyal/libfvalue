@@ -2523,13 +2523,11 @@ int fvalue_test_string_size_from_integer(
 	 "error",
 	 error );
 
-#if defined( TODO )
-/* TODO fix test */
 	string_size = 0;
 
 	result = libfvalue_string_size_from_integer(
 	          &string_size,
-	          -4890,
+	          (uint64_t) -4890,
 	          32,
 	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL | LIBFVALUE_INTEGER_FORMAT_FLAG_SIGNED,
 	          &error );
@@ -2547,7 +2545,6 @@ int fvalue_test_string_size_from_integer(
 	FVALUE_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
-#endif
 
 	string_size = 0;
 
@@ -5096,6 +5093,14 @@ int fvalue_test_integer_string_regression(
 	uint8_t utf8_buffer[ 32 ];
 	uint16_t utf16_buffer[ 32 ];
 	uint32_t utf32_buffer[ 32 ];
+	uint16_t expected_utf16_neg_one[ 3 ] = {
+		'-', '1', 0 };
+	uint32_t expected_utf32_neg_one[ 3 ] = {
+		'-', '1', 0 };
+	uint16_t expected_utf16_evtx_err[ 12 ] = {
+		'-', '2', '1', '4', '7', '1', '8', '6', '5', '8', '3', 0 };
+	uint32_t expected_utf32_evtx_err[ 12 ] = {
+		'-', '2', '1', '4', '7', '1', '8', '6', '5', '8', '3', 0 };
 	uint8_t utf8_neg[ 5 ] = {
 		'-', '1', '2', '3', 0 };
 	uint16_t utf16_neg[ 5 ] = {
@@ -5219,7 +5224,28 @@ int fvalue_test_integer_string_regression(
 	FVALUE_TEST_ASSERT_EQUAL_SIZE(
 	 "string_size",
 	 string_size,
-	 (size_t) 5 );
+	 (size_t) 3 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfvalue_string_size_from_integer(
+	          &string_size,
+	          (uint64_t) 0x80048869UL,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 12 );
 
 	FVALUE_TEST_ASSERT_IS_NULL(
 	 "error",
@@ -5319,17 +5345,24 @@ int fvalue_test_integer_string_regression(
 	 result,
 	 1 );
 
-	FVALUE_TEST_ASSERT_EQUAL_INT(
-	 "memory_compare",
-	 memory_compare(
-	  utf8_buffer,
-	  "-127",
-	  5 ),
-	 0 );
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 3 );
 
 	FVALUE_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	result = memory_compare(
+	          utf8_buffer,
+	          "-1",
+	          3 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
 
 	string_index = 0;
 
@@ -5347,9 +5380,24 @@ int fvalue_test_integer_string_regression(
 	 result,
 	 1 );
 
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 3 );
+
 	FVALUE_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	result = memory_compare(
+	          utf16_buffer,
+	          expected_utf16_neg_one,
+	          sizeof( uint16_t ) * 3 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
 
 	string_index = 0;
 
@@ -5367,9 +5415,199 @@ int fvalue_test_integer_string_regression(
 	 result,
 	 1 );
 
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 3 );
+
 	FVALUE_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	result = memory_compare(
+	          utf32_buffer,
+	          expected_utf32_neg_one,
+	          sizeof( uint32_t ) * 3 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_from_integer(
+	          utf8_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0x80048869UL,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 12 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          utf8_buffer,
+	          "-2147186583",
+	          12 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string_index = 0;
+
+	result = libfvalue_utf16_string_with_index_copy_from_integer(
+	          utf16_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0x80048869UL,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 12 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          utf16_buffer,
+	          expected_utf16_evtx_err,
+	          sizeof( uint16_t ) * 12 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string_index = 0;
+
+	result = libfvalue_utf32_string_with_index_copy_from_integer(
+	          utf32_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0x80048869UL,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 12 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          utf32_buffer,
+	          expected_utf32_evtx_err,
+	          sizeof( uint32_t ) * 12 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_from_integer(
+	          utf8_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) (int64_t) -4890,
+	          32,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 6 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          utf8_buffer,
+	          "-4890",
+	          6 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string_index = 0;
+
+	result = libfvalue_utf8_string_with_index_copy_from_integer(
+	          utf8_buffer,
+	          32,
+	          &string_index,
+	          (uint64_t) 0x8000000000000000ULL,
+	          64,
+	          LIBFVALUE_INTEGER_FORMAT_TYPE_DECIMAL_SIGNED,
+	          &error );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FVALUE_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 21 );
+
+	FVALUE_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          utf8_buffer,
+	          "-9223372036854775808",
+	          21 );
+
+	FVALUE_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
 
 	/* Test signed decimal, hex without base indicator, and boolean parsing
 	 */
